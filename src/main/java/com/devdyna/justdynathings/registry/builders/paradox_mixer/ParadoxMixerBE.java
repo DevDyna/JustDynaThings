@@ -38,8 +38,6 @@ public class ParadoxMixerBE extends BaseMachineBE
         this(zBlockEntities.PARADOX_MIXER.get(), pos, b);
     }
 
-    // TODO HOTFIX : port 26.1
-
     @Override
     public void tickServer() {
 

@@ -20,8 +20,7 @@ public interface BucketInteractive {
 
     default ItemInteractionResult bucketAction(ItemStack item, BlockState blockState, Level level,
             BlockPos blockPos, Player player, InteractionHand hand, BlockHitResult blockHitResult) {
-        if (level.isClientSide)
-            return ItemInteractionResult.SUCCESS;
+        
 
         IFluidHandlerItem bucket = item.getCapability(Capabilities.FluidHandler.ITEM);
         if (bucket == null) {
@@ -33,6 +32,9 @@ public interface BucketInteractive {
 
         if (cap == null)
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+
+        if (level.isClientSide)
+            return ItemInteractionResult.SUCCESS;
 
         int droplet = 0;
 

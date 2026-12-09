@@ -28,7 +28,6 @@ public class zItems {
                 registerGuideMeDummyItems();
         }
 
-        // TODO clean up some unused stuff
         // ---------------------------------------------------------------------------------------//
         public static final DeferredRegister.Items zItemHanded = DeferredRegister.createItems(Main.ID);
         public static final DeferredRegister.Items zItem = DeferredRegister.createItems(Main.ID);

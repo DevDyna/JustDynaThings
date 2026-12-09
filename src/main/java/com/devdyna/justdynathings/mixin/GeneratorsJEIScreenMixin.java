@@ -15,7 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import static com.devdyna.justdynathings.Main.ID;
 
-//TODO port 26.1 and unify on JTG
 @Mixin(BaseMachineScreen.class)
 public class GeneratorsJEIScreenMixin {
 

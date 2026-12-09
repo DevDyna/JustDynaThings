@@ -2,7 +2,7 @@ package com.devdyna.justdynathings.recipetypes;
 
 import java.util.function.Supplier;
 
-import com.devdyna.justdynathings.registry.builders.reforger.ReforgerRecipe;
+import com.devdyna.justdynathings.registry.builders.reforger.recipe.ReforgerRecipe;
 import com.devdyna.justdynathings.registry.types.zRecipeTypes;
 
 import net.minecraft.world.item.crafting.Recipe;

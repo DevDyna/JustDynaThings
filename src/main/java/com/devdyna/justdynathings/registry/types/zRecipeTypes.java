@@ -6,8 +6,8 @@ import com.devdyna.justdynathings.Constants;
 import com.devdyna.justdynathings.recipetypes.zRecipe;
 import com.devdyna.justdynathings.recipetypes.serializer.*;
 import com.devdyna.justdynathings.recipetypes.type.*;
-import com.devdyna.justdynathings.registry.builders.reforger.ReforgerRecipe;
-import com.devdyna.justdynathings.registry.builders.reforger.ReforgerRecipeSerializer;
+import com.devdyna.justdynathings.registry.builders.reforger.recipe.ReforgerRecipe;
+import com.devdyna.justdynathings.registry.builders.reforger.recipe.ReforgerRecipeSerializer;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;

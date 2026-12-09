@@ -18,7 +18,7 @@ import com.devdyna.justdynathings.compat.geore.initGeOre;
 import com.devdyna.justdynathings.compat.phasorite.initPhaso;
 import com.devdyna.justdynathings.recipetypes.builders.*;
 import com.devdyna.justdynathings.registry.builders.AdvancedTimeWand;
-import com.devdyna.justdynathings.registry.builders.reforger.ReforgerBuilder;
+import com.devdyna.justdynathings.registry.builders.reforger.recipe.ReforgerBuilder;
 import com.devdyna.justdynathings.registry.types.*;
 import com.devdyna.justdynathings.utils.DataGenUtil;
 import com.devdyna.justdynathings.utils.LogUtil;

@@ -2,7 +2,7 @@ package com.devdyna.justdynathings.compat.jei.categories;
 
 import com.devdyna.justdynathings.compat.jei.utils.BaseRecipeCategory;
 import com.devdyna.justdynathings.recipetypes.BlockOrTag;
-import com.devdyna.justdynathings.registry.builders.reforger.ReforgerRecipe;
+import com.devdyna.justdynathings.registry.builders.reforger.recipe.ReforgerRecipe;
 import com.devdyna.justdynathings.registry.types.zBlocks;
 import com.devdyna.justdynathings.registry.types.zRecipeTypes;
 import com.devdyna.justdynathings.utils.Size;

@@ -1,4 +1,4 @@
-package com.devdyna.justdynathings.registry.builders.reforger;
+package com.devdyna.justdynathings.registry.builders.reforger.recipe;
 
 import static com.devdyna.justdynathings.Main.ID;
 

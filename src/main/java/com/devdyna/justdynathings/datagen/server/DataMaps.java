@@ -38,7 +38,7 @@ public class DataMaps extends DataMapProvider {
 
         @SuppressWarnings("deprecation")
         @Override
-        protected void gather() {//TODO maybe it the time to move everything to recipetypes
+        protected void gather() {
 
                 builder(zDataMaps.FERRICORE_REPAIR)
                                 .add(Registration.FerricoreIngot.get().builtInRegistryHolder(),

@@ -1,6 +1,12 @@
 {
   "values": [
-    "phasoritenetworks:budding_phasorite",
-    "phasoritenetworks:phasorite_block"
+    {
+      "id": "phasoritenetworks:budding_phasorite",
+      "required": false
+    },
+    {
+      "id": "phasoritenetworks:phasorite_block",
+      "required": false
+    }
   ]
 }

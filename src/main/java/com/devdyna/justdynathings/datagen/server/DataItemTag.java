@@ -7,11 +7,14 @@ import java.util.concurrent.CompletableFuture;
 import com.devdyna.justdynathings.registry.types.zBlockTags;
 import com.devdyna.justdynathings.registry.types.zItemTags;
 import com.devdyna.justdynathings.registry.types.zItems;
+import com.devdyna.justdynathings.utils.DataGenUtil;
 import com.direwolf20.justdirethings.datagen.JustDireItemTags;
 import com.direwolf20.justdirethings.setup.Registration;
+import com.glodblock.github.extendedae.ExtendedAE;
 import com.glodblock.github.extendedae.common.EAESingletons;
 
 import appeng.core.definitions.AEBlocks;
+import appeng.core.AppEng;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
@@ -20,6 +23,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import xyz.milosworks.phasoritenetworks.PhasoriteNetworks;
 import xyz.milosworks.phasoritenetworks.init.PNBlocks;
 
 @SuppressWarnings("null")
@@ -74,23 +78,23 @@ public class DataItemTag extends ItemTagsProvider {
                 tag(zItemTags.ECLIPSE_ALLOY_ANVIL_DENY)
                                 .add(Items.MACE);
 
-                tag(zItemTags.AE2_COMPAT).add(
-                                AEBlocks.FLAWLESS_BUDDING_QUARTZ.asItem(),
-                                AEBlocks.FLAWED_BUDDING_QUARTZ.asItem(),
-                                AEBlocks.CHIPPED_BUDDING_QUARTZ.asItem(),
-                                AEBlocks.DAMAGED_BUDDING_QUARTZ.asItem(),
-                                AEBlocks.QUARTZ_BLOCK.asItem());
+                tag(zItemTags.AE2_COMPAT)
+                                .addOptional(DataGenUtil.getResource(AEBlocks.FLAWLESS_BUDDING_QUARTZ.asItem(),AppEng.MOD_ID))
+                                .addOptional(DataGenUtil.getResource(AEBlocks.FLAWED_BUDDING_QUARTZ.asItem(),AppEng.MOD_ID))
+                                .addOptional(DataGenUtil.getResource(AEBlocks.CHIPPED_BUDDING_QUARTZ.asItem(),AppEng.MOD_ID))
+                                .addOptional(DataGenUtil.getResource(AEBlocks.DAMAGED_BUDDING_QUARTZ.asItem(),AppEng.MOD_ID))
+                                .addOptional(DataGenUtil.getResource(AEBlocks.QUARTZ_BLOCK.asItem(),AppEng.MOD_ID));
 
-                tag(zItemTags.EXT_COMPAT).add(
-                                EAESingletons.ENTRO_BLOCK.asItem(),
-                                EAESingletons.HALF_ENTROIZED_FLUIX_BUDDING.asItem(),
-                                EAESingletons.HARDLY_ENTROIZED_FLUIX_BUDDING.asItem(),
-                                EAESingletons.MOSTLY_ENTROIZED_FLUIX_BUDDING.asItem(),
-                                EAESingletons.FULLY_ENTROIZED_FLUIX_BUDDING.asItem());
+                tag(zItemTags.EXT_COMPAT)
+                                .addOptional(DataGenUtil.getResource(EAESingletons.ENTRO_BLOCK,ExtendedAE.MODID))
+                                .addOptional(DataGenUtil.getResource(EAESingletons.HALF_ENTROIZED_FLUIX_BUDDING,ExtendedAE.MODID))
+                                .addOptional(DataGenUtil.getResource(EAESingletons.HARDLY_ENTROIZED_FLUIX_BUDDING,ExtendedAE.MODID))
+                                .addOptional(DataGenUtil.getResource(EAESingletons.MOSTLY_ENTROIZED_FLUIX_BUDDING,ExtendedAE.MODID))
+                                .addOptional(DataGenUtil.getResource(EAESingletons.FULLY_ENTROIZED_FLUIX_BUDDING,ExtendedAE.MODID));
 
-                tag(zItemTags.PHA_COMPAT).add(
-                PNBlocks.INSTANCE.getBUDDING_PHASORITE_BLOCK().asItem(),
-                PNBlocks.INSTANCE.getPHASORITE_BLOCK().asItem());
+                tag(zItemTags.PHA_COMPAT)
+                                .addOptional(DataGenUtil.getResource(PNBlocks.INSTANCE.getBUDDING_PHASORITE_BLOCK(),PhasoriteNetworks.ID))
+                                .addOptional(DataGenUtil.getResource(PNBlocks.INSTANCE.getPHASORITE_BLOCK(),PhasoriteNetworks.ID));
 
                 tag(zItemTags.TIME_BUDDING).add(
                                 Registration.TimeCrystalBlock_ITEM.get(),

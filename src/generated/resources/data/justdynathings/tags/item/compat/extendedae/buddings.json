@@ -1,9 +1,24 @@
 {
   "values": [
-    "extendedae:entro_block",
-    "extendedae:entro_budding_half",
-    "extendedae:entro_budding_hardly",
-    "extendedae:entro_budding_mostly",
-    "extendedae:entro_budding_fully"
+    {
+      "id": "extendedae:entro_block",
+      "required": false
+    },
+    {
+      "id": "extendedae:entro_budding_half",
+      "required": false
+    },
+    {
+      "id": "extendedae:entro_budding_hardly",
+      "required": false
+    },
+    {
+      "id": "extendedae:entro_budding_mostly",
+      "required": false
+    },
+    {
+      "id": "extendedae:entro_budding_fully",
+      "required": false
+    }
   ]
 }

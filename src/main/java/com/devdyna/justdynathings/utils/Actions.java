@@ -2,6 +2,7 @@ package com.devdyna.justdynathings.utils;
 
 import java.util.Map;
 
+import com.devdyna.justdynathings.api.aspects.EnergyGenerator;
 import com.devdyna.justdynathings.api.aspects.EnergyMachine;
 import com.direwolf20.justdirethings.common.blockentities.basebe.PoweredMachineBE;
 
@@ -127,6 +128,21 @@ public class Actions {
          */
         public static void providePowerAdjacent(Level level, BlockPos pos,
                         Map<Direction, BlockCapabilityCache<IEnergyStorage, Direction>> map, int fe) {
+                providePowerAdjacent(level, pos, map, fe, Direction.values());
+        }
+
+        /**
+         * Provide power at adjacent be blocks
+         * 
+         * @param level
+         * @param pos   generator blockpos
+         * @param map   cache map to store capabilities
+         * @param fe    rate
+         * @param dirs  all of the directions to check when provide power
+         */
+        public static void providePowerAdjacent(Level level, BlockPos pos,
+                        Map<Direction, BlockCapabilityCache<IEnergyStorage, Direction>> map, int fe,
+                        Direction... dirs) {
 
                 var be = level.getBlockEntity(pos);
 
@@ -134,7 +150,13 @@ public class Actions {
                         return;
 
                 if (((EnergyMachine) be).canExtractFE())
-                        for (Direction dir : Direction.values()) {
+                        for (Direction dir : dirs) {
+
+                                if (level.getBlockEntity(pos.relative(dir)) == null)
+                                        continue;
+
+                                if (level.getBlockEntity(pos.relative(dir)) instanceof EnergyGenerator)
+                                        continue;
 
                                 var cache = map.get(dir);
                                 if (cache == null)

@@ -8,7 +8,6 @@ import com.devdyna.justdynathings.api.aspects.EnergyGenerator;
 import com.devdyna.justdynathings.registry.types.zBiomeTags;
 import com.devdyna.justdynathings.registry.types.zProperties;
 import com.devdyna.justdynathings.utils.Actions;
-import com.devdyna.justdynathings.utils.DirectionUtil;
 import com.devdyna.justdynathings.utils.LevelUtil;
 import com.direwolf20.justdirethings.common.blockentities.basebe.BaseMachineBE;
 import com.direwolf20.justdirethings.common.blockentities.basebe.PoweredMachineContainerData;
@@ -16,7 +15,6 @@ import com.direwolf20.justdirethings.common.blockentities.basebe.RedstoneControl
 import com.direwolf20.justdirethings.common.capabilities.MachineEnergyStorage;
 import com.direwolf20.justdirethings.setup.Registration;
 import com.direwolf20.justdirethings.util.interfacehelpers.RedstoneControlData;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.TagKey;
@@ -53,7 +51,8 @@ public class SolarBaseBE extends BaseMachineBE implements EnergyGenerator, Redst
             increaseFEWhenPossible(calculateFE());
         }
         if (canExtractFE())
-            Actions.providePowerAdjacent(level, getBlockPos(), cache, calculateFE());
+            Actions.providePowerAdjacent(level, getBlockPos(), cache, calculateFE(),
+                    Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN);
 
         if (isActiveRedstone() && canExtractFE())
             chargeFEtoItemStack(level, getBlockPos(), getMachineHandler(), getEnergyStorage());
@@ -61,8 +60,9 @@ public class SolarBaseBE extends BaseMachineBE implements EnergyGenerator, Redst
     }
 
     public void updateBlock() {
-        level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(zProperties.ACTIVE,
-                canGenerateWhen()));
+        if (getBlockState().getValue(zProperties.ACTIVE) != canGenerateWhen())
+            level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(zProperties.ACTIVE,
+                    canGenerateWhen()));
     }
 
     /**
@@ -104,12 +104,11 @@ public class SolarBaseBE extends BaseMachineBE implements EnergyGenerator, Redst
         if (enableMultiPopulator()) {
             int blocks = 1;
 
-            for (BlockPos blockPos : DirectionUtil.around(getBlockPos())) {
-                if (level.getBlockState(blockPos).is(getBlockState().getBlock()))
+            for (var d : Direction.Plane.HORIZONTAL)
+                if (level.getBlockState(getBlockPos().relative(d)).is(getBlockState().getBlock()))
                     blocks++;
-            }
 
-            multiplier *= (blocks / DirectionUtil.around(getBlockPos()).size() + 1);
+            multiplier *= 1 + (blocks / Direction.Plane.HORIZONTAL.length());
         }
 
         if (enableMultiYLevel()) {
@@ -121,9 +120,8 @@ public class SolarBaseBE extends BaseMachineBE implements EnergyGenerator, Redst
 
             float middle = (min + max) / 2.0f;
 
-            float unckecked = 1.0f - (((y - middle) / (max - min)) * ((y - middle) / (max - min)) * 4);
-            unckecked = Math.max(unckecked, 0);
-            multiplier *= 0.05f + (1.0f - 0.05f) * (1.0f - unckecked);
+            multiplier *= 0.05f + (1.0f - 0.05f)
+                    * (1.0f - Math.max((1.0f - (((y - middle) / (max - min)) * ((y - middle) / (max - min)) * 4)), 0));
         }
 
         return (int) (FErate() * multiplier);
@@ -138,8 +136,8 @@ public class SolarBaseBE extends BaseMachineBE implements EnergyGenerator, Redst
         if (enableCleanSky())
             result &= canSeeSky();
 
-            if (isGoodBiome() && enableDayTimeOnly())
-                result &= isDayTime();
+        if (isGoodBiome() && enableDayTimeOnly())
+            result &= isDayTime();
 
         var checkBiome = LevelUtil.isBiome(level, getBlockPos(), getBiomeTag());
 

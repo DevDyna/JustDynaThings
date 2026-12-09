@@ -93,15 +93,18 @@ public class StabilizerBE extends BaseMachineBE implements EnergyMachine, FluidM
      * update the blockstate properties
      */
     public void updateBlock() {
-        level.setBlockAndUpdate(getBlockPos(),
-                getBlockState()
-                        .setValue(zProperties.ENERGIZED, canExtractMB())
-                        .setValue(zProperties.ACTIVE, canExtractFE())
-                        .setValue(zProperties.GOO_FOUND,
-                                level.getBlockState(getGooPos()).is(zBlockTags.STABILIZER_BELOW))
-                        .setValue(BlockStateProperties.FACING,
-                                getBlockState()
-                                        .getValue(BlockStateProperties.FACING)));
+
+        var state = getBlockState();
+
+        if (getBlockState().getValue(zProperties.ENERGIZED) != canExtractMB())
+            state = state.setValue(zProperties.ENERGIZED, canExtractMB());
+        if (getBlockState().getValue(zProperties.ACTIVE) != canExtractFE())
+            state = state.setValue(zProperties.ACTIVE, canExtractFE());
+        var goo = level.getBlockState(getGooPos()).is(zBlockTags.STABILIZER_BELOW);
+        if (getBlockState().getValue(zProperties.GOO_FOUND) != goo)
+            state = state.setValue(zProperties.GOO_FOUND, goo);
+
+        level.setBlockAndUpdate(getBlockPos(), state);
     }
 
     /**

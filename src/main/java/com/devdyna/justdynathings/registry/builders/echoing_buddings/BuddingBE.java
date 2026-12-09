@@ -114,6 +114,7 @@ public class BuddingBE extends BaseMachineBE implements EnergyMachine, FluidMach
      * update the blockstate properties
      */
     public void updateBlock() {
+        if(getBlockState().getValue(zProperties.GOO_ALIVE) != (canExtractFE() && canExtractMB()))
         level.setBlockAndUpdate(getBlockPos(),
                 getBlockState().setValue(zProperties.GOO_ALIVE,
                         canExtractFE() && canExtractMB()));

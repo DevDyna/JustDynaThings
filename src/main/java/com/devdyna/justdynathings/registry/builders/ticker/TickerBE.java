@@ -68,8 +68,10 @@ public class TickerBE extends BaseMachineBE implements EnergyMachine, FluidMachi
     }
 
     public void checkState(BlockPos pos) {
-        level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(zProperties.ACTIVE,
-                canExtractFE() && canExtractMB() && isActiveRedstone()));
+        var value = canExtractFE() && canExtractMB() && isActiveRedstone();
+
+        if (getBlockState().getValue(zProperties.ACTIVE) != value)
+            level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(zProperties.ACTIVE, value));
     }
 
     public boolean blockValid(BlockPos pos) {

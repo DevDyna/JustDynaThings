@@ -239,7 +239,7 @@ public class ServerConfig {
 
                 THERMOGEN_MB_CAPACITY = BUILDER
                                 .comment("Total Coolant Capacity")
-                                .defineInRange(Blocks.ThermoGen + Config.Keys.FE_RATE, 100000, 1, Integer.MAX_VALUE);
+                                .defineInRange(Blocks.ThermoGen + Config.Keys.MB_MAX, 100000, 1, Integer.MAX_VALUE);
 
                 THERMOGEN_BASE_COOLANT_COST = BUILDER
                                 .comment("Base coolant cost")

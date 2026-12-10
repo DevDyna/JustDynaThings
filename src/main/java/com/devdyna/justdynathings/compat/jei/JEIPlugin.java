@@ -201,6 +201,17 @@ public class JEIPlugin implements IModPlugin {
                                 JEIAliasesHelper.Alias.ENERGY_BUFFER,
                                 JEIAliasesHelper.Alias.FLUID_BUFFER);
 
+                JEIAliasesHelper.addAlias(r,
+                                List.of(
+                                                zBlocks.STABILIZER,
+                                                JDTRegistration.BlockSwapperT1,
+                                                JDTRegistration.BlockSwapperT2),
+                                MODULE_ID + ".jei.alias.time.automation");
+
+                JEIAliasesHelper.addAlias(r,
+                                List.of(zBlocks.FLUID_MIXER),
+                                MODULE_ID + ".jei.alias.fluid_drop.automation");
+
         }
 
         private <C extends RecipeInput, T extends Recipe<C>> List<RecipeHolder<T>> getRecipes(RecipeType<T> type) {

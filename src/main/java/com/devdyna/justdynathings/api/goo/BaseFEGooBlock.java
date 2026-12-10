@@ -7,11 +7,12 @@ import com.direwolf20.justdirethings.common.blocks.gooblocks.GooBlock_Base;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.SoundType;
 
 public abstract class BaseFEGooBlock extends GooBlock_Base implements TippedGooBlock {
 
     public BaseFEGooBlock(Properties p) {
-        super(p);
+        super(p.sound(SoundType.FUNGUS).strength(2.0f).noOcclusion());
     }
 
     protected boolean validRevivalItem(ItemStack itemStack) {

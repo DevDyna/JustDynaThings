@@ -14,7 +14,16 @@ public interface ExtraSlots {
 
     int getGuiTop();
 
+    default void addEmptySlot(GuiGraphicsExtractor guiGraphics, int x, int y) {
+        ImageGui.of().rl("minecraft", "textures/gui/sprites/container/slot.png")
+                .size(18, 18).offset(getGuiLeft() + x, getGuiTop() + y)
+                .sizeTexture(18, 18)
+                .render(guiGraphics);
+    }
+
     default void addSlotFlame(GuiGraphicsExtractor guiGraphics, Slot slot) {
+        addEmptySlot(guiGraphics, slot.x, slot.y);
+
         ImageGui.of().rl(MODULE_ID, "textures/gui/slots/burn.png")
                 .size(18, 18).offset(getGuiLeft() + slot.x, getGuiTop() + slot.y)
                 .sizeTexture(18, 18)
@@ -22,6 +31,8 @@ public interface ExtraSlots {
     }
 
     default void addToolSlot(GuiGraphicsExtractor guiGraphics, Slot slot) {
+        addEmptySlot(guiGraphics, slot.x, slot.y);
+
         ImageGui.of().rl(MODULE_ID, "textures/gui/slots/tool.png")
                 .size(18, 18).offset(getGuiLeft() + slot.x, getGuiTop() + slot.y)
                 .sizeTexture(18, 18)
@@ -30,6 +41,8 @@ public interface ExtraSlots {
     }
 
     default void addSlotCatalyst(GuiGraphicsExtractor guiGraphics, Slot slot) {
+        addEmptySlot(guiGraphics, slot.x, slot.y);
+
         ImageGui.of().rl(MODULE_ID, "textures/gui/slots/catalyst.png")
                 .size(18, 18).offset(getGuiLeft() + slot.x, getGuiTop() + slot.y)
                 .sizeTexture(18, 18)
@@ -37,6 +50,8 @@ public interface ExtraSlots {
     }
 
     default void addSlotTimeCrystal(GuiGraphicsExtractor guiGraphics, Slot slot) {
+        addEmptySlot(guiGraphics, slot.x, slot.y);
+
         ImageGui.of().rl(MODULE_ID, "textures/gui/slots/shard.png")
                 .size(18, 18).offset(getGuiLeft() + slot.x, getGuiTop() + slot.y)
                 .sizeTexture(18, 18)
@@ -44,6 +59,8 @@ public interface ExtraSlots {
     }
 
     default void addSlotDireCoal(GuiGraphicsExtractor guiGraphics, Slot slot) {
+        addEmptySlot(guiGraphics, slot.x, slot.y);
+
         ImageGui.of().rl(MODULE_ID, "textures/gui/slots/coal.png")
                 .size(18, 18).offset(getGuiLeft() + slot.x, getGuiTop() + slot.y)
                 .sizeTexture(18, 18)
@@ -51,6 +68,8 @@ public interface ExtraSlots {
     }
 
     default void addSlotCharge(GuiGraphicsExtractor guiGraphics, Slot slot) {
+        addEmptySlot(guiGraphics, slot.x, slot.y);
+
         ImageGui.of().rl(MODULE_ID, "textures/gui/slots/charge.png")
                 .size(18, 18).offset(getGuiLeft() + slot.x, getGuiTop() + slot.y)
                 .sizeTexture(18, 18)

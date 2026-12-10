@@ -30,6 +30,7 @@ public class zItems {
                 zGooUpgraders.register(bus);
                 zSpecial.register(bus);
                 zBucketItems.register(bus);
+                zRender.register(bus);
 
                 if (ModAddonUtil.checkMod("chisel") && !StartupConfig.DISABLE_CHISEL_COMPAT.get()) {
                         FERRICORE_CHISEL = zItem.registerItem(Constants.Tiers.ferricore + "_chisel",
@@ -50,6 +51,7 @@ public class zItems {
         public static final DeferredRegister.Items zGooUpgraders = DeferredRegister.createItems(MODULE_ID);
         public static final DeferredRegister.Items zBlockItem = DeferredRegister.createItems(MODULE_ID);
         public static final DeferredRegister.Items zBucketItems = DeferredRegister.createItems(MODULE_ID);
+        public static final DeferredRegister.Items zRender = DeferredRegister.createItems(MODULE_ID);
 
         // compats
         // ---------------------------------------------------------------------------------------//
@@ -115,5 +117,7 @@ public class zItems {
 
         // TODO desctructive wand
         public static final DeferredHolder<Item, ?> DESTRUCTION_WAND = zWands.registerSimpleItem("destruction_wand");
+
+        public static final DeferredHolder<Item, ?> ICON_ENERGY = zRender.registerSimpleItem("icon_energy");
 
 }

@@ -1,29 +1,47 @@
 package com.devdyna.justdynathings.api.goo;
 
+import com.devdyna.cakesticklib.api.utils.x;
+import com.devdyna.justdynathings.init.types.zItems;
 import com.direwolf20.justdirethings.client.blockentityrenders.baseber.GooBlockRender_Base;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay;
+import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.Vec3;
 
 public class EnergyGooRender extends GooBlockRender_Base<BaseFEGooBE> {
-   public EnergyGooRender(BlockEntityRendererProvider.Context context) {
-      super(context);
+
+   private ItemModelResolver itemModelResolver;
+
+   public EnergyGooRender(BlockEntityRendererProvider.Context ctx) {
+      super(ctx);
+      this.itemModelResolver = ctx.itemModelResolver();
    }
 
    public GooBlockRenderState createRenderState() {
       return new GooBlockRenderState();
    }
 
-   // brute force to disable item revive render
    @Override
-   public void extractRenderState(BaseFEGooBE be, GooBlockRenderState render,
+   public void extractRenderState(BaseFEGooBE be, GooBlockRenderState state,
          float ticks, Vec3 cam, CrumblingOverlay breakprogress) {
-      super.extractRenderState(be, render, ticks, cam, breakprogress);
-      render.showFloatingItem = false;
+      super.extractRenderState(be, state, ticks, cam, breakprogress);
+      state.showFloatingItem = false;
+
+      if (!state.alive) {
+         state.showFloatingItem = true;
+         state.floatingItemIsBlock = false;
+         state.floatingItemAlpha = (float) (0.5f
+               * (1 - Math.cos(2 * Math.PI * (System.currentTimeMillis() / 3600.0 % 1))));
+         this.itemModelResolver.updateForTopItem(
+               state.floatingItem, x.item(zItems.ICON_ENERGY.get()), ItemDisplayContext.GROUND,
+               be.getLevel(), null, 0);
+
+      }
 
    }
 

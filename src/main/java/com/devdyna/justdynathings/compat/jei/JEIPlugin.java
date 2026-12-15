@@ -20,6 +20,7 @@ import com.devdyna.justdynathings.init.types.zBlocks;
 import com.devdyna.justdynathings.init.types.zRecipeTypes;
 import com.direwolf20.justdirethings.client.jei.*;
 import com.direwolf20.justdirethings.client.screens.*;
+import com.direwolf20.justdirethings.client.screens.basescreens.BaseMachineScreen;
 import com.direwolf20.justdirethings.common.blocks.resources.CoalBlock_T1;
 import com.direwolf20.justdirethings.common.fluids.basefluids.RefinedFuel;
 import com.direwolf20.justdirethings.common.items.resources.Coal_T1;
@@ -27,6 +28,7 @@ import com.direwolf20.justdirethings.setup.JDTRegistration;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IIngredientAliasRegistration;
@@ -34,6 +36,7 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -141,6 +144,16 @@ public class JEIPlugin implements IModPlugin {
 
         @Override
         public void registerGuiHandlers(IGuiHandlerRegistration r) {
+                // TODO it must be centred more accuratly
+                r.addGenericGuiContainerHandler(ParadoxMachineScreen.class,
+                                new IGuiContainerHandler<BaseMachineScreen<?>>() {
+                                        @Override
+                                        public List<Rect2i> getGuiExtraAreas(BaseMachineScreen<?> s) {
+                                                return List.of(new Rect2i(s.getLeftPos() - 40, s.getTopPos(), 256 + 10,
+                                                                100));
+                                        }
+                                });
+
                 r.addRecipeClickArea(SimpleFluidMixerScreen.class, 158, -22, 16, 16,
                                 FluidDropRecipeCategory.TYPE);
 

@@ -1,6 +1,6 @@
 package com.devdyna.justdynathings.api.block;
 
-import com.devdyna.cakesticklib.api.aspect.logic.BucketInteraction;
+import com.devdyna.cakesticklib.api.attachments.block.BucketInteraction;
 import com.direwolf20.justdirethings.common.blocks.baseblocks.BaseMachineBlock;
 
 import net.minecraft.core.BlockPos;

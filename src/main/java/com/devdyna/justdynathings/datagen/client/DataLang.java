@@ -2,8 +2,11 @@ package com.devdyna.justdynathings.datagen.client;
 
 import static com.devdyna.justdynathings.JustDynaThings.MODULE_ID;
 
+import java.util.List;
+
 import com.devdyna.cakesticklib.api.datagen.LangGenerators;
-import com.devdyna.cakesticklib.api.datagen.LangUtils.TipColors;
+import com.devdyna.cakesticklib.api.utils.TipColors;
+import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.justdynathings.Constants;
 import com.devdyna.justdynathings.Constants.ConfigKeys;
 import com.devdyna.justdynathings.config.StartupConfig;
@@ -24,15 +27,15 @@ public class DataLang extends LanguageProvider implements LangGenerators {
         @Override
         protected void addTranslations() {
 
-                zItems.zItem.getEntries().forEach(i -> addItem(i, named(i)));
-                zItems.zBucketItems.getEntries().forEach(i -> addItem(i, named(i)));
-                zItems.zGooUpgraders.getEntries().forEach(i -> addItem(i, named(i)));
-                zItems.zWands.getEntries().forEach(i -> addItem(i, named(i)));
-                zBlocks.zBlockItem.getEntries().forEach(i -> addBlock(i, named(i)));
-                zBlocks.zBlockFluids.getEntries().forEach(i -> addBlock(i, named(i)));
+                zItems.zItem.getEntries().forEach(i -> addItem(i, x.display(i)));
+                zItems.zBucketItems.getEntries().forEach(i -> addItem(i, x.display(i)));
+                zItems.zGooUpgraders.getEntries().forEach(i -> addItem(i, x.display(i)));
+                zItems.zWands.getEntries().forEach(i -> addItem(i, x.display(i)));
+                zBlocks.zBlockItem.getEntries().forEach(i -> addBlock(i, x.display(i)));
+                zBlocks.zBlockFluids.getEntries().forEach(i -> addBlock(i, x.display(i)));
                 zFluids.zFluidTypes.getEntries().forEach(
                                 f -> add(f.get().getDescriptionId(),
-                                                named(f).replace(" Type", "")));
+                                                x.display(f).replace(" Type", "")));
 
                 add(MODULE_ID + ".invalid_block", "§cInvalid Block");
                 add(MODULE_ID + ".wand.blockstate", TipColors.ITEM_TOOLTIP + "BlockState : ");

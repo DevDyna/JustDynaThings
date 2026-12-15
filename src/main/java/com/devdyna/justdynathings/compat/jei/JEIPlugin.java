@@ -246,6 +246,20 @@ public class JEIPlugin implements IModPlugin {
                                                 JDTRegistration.RawEclipseAlloy, JDTRegistration.RawEclipseAlloyOre),
                                 MODULE_ID + ".jei.alias." + Constants.Tiers.eclipsealloy + ".result");
 
+                JEIAliasesHelper.addAlias(r,
+                                List.of(
+                                                JDTRegistration.Coal_T1, JDTRegistration.Coal_T2,
+                                                JDTRegistration.Coal_T3, JDTRegistration.Coal_T4,
+                                                JDTRegistration.CoalBlock_T1, JDTRegistration.CoalBlock_T2,
+                                                JDTRegistration.CoalBlock_T3, JDTRegistration.CoalBlock_T4,
+                                                JDTRegistration.RawCoal_T1, JDTRegistration.RawCoal_T2,
+                                                JDTRegistration.RawCoal_T3, JDTRegistration.RawCoal_T4),
+                                MODULE_ID + ".jei.alias.coal.related", MODULE_ID + ".jei.alias.ember.related");
+
+                List.of(Items.COAL, Items.COAL_BLOCK, Items.CHARCOAL).forEach(c -> r.addAliases(c,
+                                List.of(MODULE_ID + ".jei.alias.coal.related",
+                                                MODULE_ID + ".jei.alias.ember.related")));
+
         }
 
         private <C extends RecipeInput, T extends Recipe<C>> List<RecipeHolder<T>> getRecipes(RecipeType<T> type) {

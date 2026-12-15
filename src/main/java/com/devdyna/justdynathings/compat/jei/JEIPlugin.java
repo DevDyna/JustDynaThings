@@ -6,12 +6,11 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import com.devdyna.cakesticklib.api.compat.jei.JEIAliasesHelper;
-import com.devdyna.cakesticklib.api.utils.ModAddonUtil;
-import com.devdyna.cakesticklib.api.utils.x;
+import com.devdyna.cakesticklib.api.utils.*;
 import com.devdyna.justdynathings.Client;
+import com.devdyna.justdynathings.Constants;
 import com.devdyna.justdynathings.compat.jei.categories.*;
-import com.devdyna.justdynathings.compat.jei.utils.FuelRecords;
-import com.devdyna.justdynathings.compat.jei.utils.FuelUtils;
+import com.devdyna.justdynathings.compat.jei.utils.*;
 import com.devdyna.justdynathings.config.ServerConfig;
 import com.devdyna.justdynathings.init.builder.fluid_mixer.SimpleFluidMixerScreen;
 import com.devdyna.justdynathings.init.builder.repair_anvils.blazegold.BlazeGoldAnvilScreen;
@@ -19,10 +18,8 @@ import com.devdyna.justdynathings.init.builder.repair_anvils.eclipsealloy.Eclips
 import com.devdyna.justdynathings.init.builder.repair_anvils.ferricore.FerricoreAnvilScreen;
 import com.devdyna.justdynathings.init.types.zBlocks;
 import com.devdyna.justdynathings.init.types.zRecipeTypes;
-import com.direwolf20.justdirethings.client.jei.FluidDropRecipeCategory;
-import com.direwolf20.justdirethings.client.jei.GooSpreadRecipeCategory;
-import com.direwolf20.justdirethings.client.screens.GeneratorFluidT1Screen;
-import com.direwolf20.justdirethings.client.screens.GeneratorT1Screen;
+import com.direwolf20.justdirethings.client.jei.*;
+import com.direwolf20.justdirethings.client.screens.*;
 import com.direwolf20.justdirethings.common.blocks.resources.CoalBlock_T1;
 import com.direwolf20.justdirethings.common.fluids.basefluids.RefinedFuel;
 import com.direwolf20.justdirethings.common.items.resources.Coal_T1;
@@ -40,6 +37,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
@@ -211,6 +209,29 @@ public class JEIPlugin implements IModPlugin {
                 JEIAliasesHelper.addAlias(r,
                                 List.of(zBlocks.FLUID_MIXER),
                                 MODULE_ID + ".jei.alias.fluid_drop.automation");
+
+                r.addAlias(Items.IRON_BLOCK, MODULE_ID + ".jei.alias." + Constants.Tiers.ferricore + ".material");
+                r.addAlias(Items.GOLD_BLOCK, MODULE_ID + ".jei.alias." + Constants.Tiers.blazegold + ".material");
+                r.addAlias(Items.DIAMOND_BLOCK, MODULE_ID + ".jei.alias." + Constants.Tiers.celestigem + ".material");
+                r.addAlias(Items.NETHERITE_BLOCK,
+                                MODULE_ID + ".jei.alias." + Constants.Tiers.eclipsealloy + ".material");
+
+                JEIAliasesHelper.addAlias(r,
+                                List.of(JDTRegistration.FerricoreBlock, JDTRegistration.FerricoreIngot,
+                                                JDTRegistration.RawFerricore, JDTRegistration.RawFerricoreOre),
+                                MODULE_ID + ".jei.alias." + Constants.Tiers.ferricore + ".result");
+                JEIAliasesHelper.addAlias(r,
+                                List.of(JDTRegistration.BlazeGoldBlock, JDTRegistration.BlazegoldIngot,
+                                                JDTRegistration.RawBlazegold, JDTRegistration.RawBlazegoldOre),
+                                MODULE_ID + ".jei.alias." + Constants.Tiers.blazegold + ".result");
+                JEIAliasesHelper.addAlias(r,
+                                List.of(JDTRegistration.CelestigemBlock, JDTRegistration.Celestigem,
+                                                JDTRegistration.RawCelestigemOre),
+                                MODULE_ID + ".jei.alias." + Constants.Tiers.celestigem + ".result");
+                JEIAliasesHelper.addAlias(r,
+                                List.of(JDTRegistration.EclipseAlloyBlock, JDTRegistration.EclipseAlloyIngot,
+                                                JDTRegistration.RawEclipseAlloy, JDTRegistration.RawEclipseAlloyOre),
+                                MODULE_ID + ".jei.alias." + Constants.Tiers.eclipsealloy + ".result");
 
         }
 

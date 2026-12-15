@@ -435,14 +435,22 @@ public class DataLang extends LanguageProvider implements LangGenerators {
 
                 addConfigTitle("startup_ae2", "Applied Energistics 2 Compat (Startup)");
 
+                add(MODULE_ID + ".jei.alias.time.automation", "Time Crystal budding Automation related");
 
-                add(MODULE_ID+".jei.alias.time.automation","Time Crystal budding Automation related");
-               
-                //TODO
-                add(MODULE_ID+".jei.alias.goo.spread_block.automation","Goo Spreading (Blocks) Automation related");
-                add(MODULE_ID+".jei.alias.goo.spread_fluid.automation","Goo Spreading (Fluids) Automation related");
-               
-                add(MODULE_ID+".jei.alias.fluid_drop.automation","Fluid Drop Automation related");
+                // TODO
+                add(MODULE_ID + ".jei.alias.goo.spread_block.automation", "Goo Spreading (Blocks) Automation related");
+                add(MODULE_ID + ".jei.alias.goo.spread_fluid.automation", "Goo Spreading (Fluids) Automation related");
+
+                add(MODULE_ID + ".jei.alias.fluid_drop.automation", "Fluid Drop Automation related");
+
+                var materials = List.of("Iron", "Gold", "Diamond", "Netherite");
+
+                for (var i = 0; i < Constants.Tiers.materials.size(); i++) {
+                        var v = Constants.Tiers.materials.get(i);
+
+                        add(MODULE_ID + ".jei.alias." + v + ".material", x.display(v) + " related");
+                        add(MODULE_ID + ".jei.alias." + v + ".result", materials.get(i) + " related");
+                }
 
         }
 

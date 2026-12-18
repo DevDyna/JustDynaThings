@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdynathings:blazegold_solar_panel_clear_nbt"
+        "recipe": "justdynathings:clear_nbt/blazegold_solar_panel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "justdynathings:blazegold_solar_panel_clear_nbt"
+      "justdynathings:clear_nbt/blazegold_solar_panel"
     ]
   }
 }

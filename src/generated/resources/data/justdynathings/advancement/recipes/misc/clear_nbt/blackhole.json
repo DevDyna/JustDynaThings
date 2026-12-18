@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_charged_blazebloom_goo": {
+    "has_blackhole": {
       "conditions": {
         "items": [
           {
-            "items": "justdynathings:charged_blazebloom_goo"
+            "items": "justdynathings:blackhole"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdynathings:charged_blazebloom_goo_clear_nbt"
+        "recipe": "justdynathings:clear_nbt/blackhole"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_charged_blazebloom_goo"
+      "has_blackhole"
     ]
   ],
   "rewards": {
     "recipes": [
-      "justdynathings:charged_blazebloom_goo_clear_nbt"
+      "justdynathings:clear_nbt/blackhole"
     ]
   }
 }

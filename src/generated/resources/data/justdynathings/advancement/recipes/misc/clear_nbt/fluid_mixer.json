@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_celestigem_solar_panel": {
+    "has_fluid_mixer": {
       "conditions": {
         "items": [
           {
-            "items": "justdynathings:celestigem_solar_panel"
+            "items": "justdynathings:fluid_mixer"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdynathings:celestigem_solar_panel_clear_nbt"
+        "recipe": "justdynathings:clear_nbt/fluid_mixer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_celestigem_solar_panel"
+      "has_fluid_mixer"
     ]
   ],
   "rewards": {
     "recipes": [
-      "justdynathings:celestigem_solar_panel_clear_nbt"
+      "justdynathings:clear_nbt/fluid_mixer"
     ]
   }
 }

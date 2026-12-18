@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_simple_ticker": {
+    "has_charged_primogel_goo": {
       "conditions": {
         "items": [
           {
-            "items": "justdynathings:simple_ticker"
+            "items": "justdynathings:charged_primogel_goo"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdynathings:simple_ticker_clear_nbt"
+        "recipe": "justdynathings:clear_nbt/charged_primogel_goo"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_simple_ticker"
+      "has_charged_primogel_goo"
     ]
   ],
   "rewards": {
     "recipes": [
-      "justdynathings:simple_ticker_clear_nbt"
+      "justdynathings:clear_nbt/charged_primogel_goo"
     ]
   }
 }

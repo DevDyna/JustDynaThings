@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_phase_box": {
+    "has_simple_ticker": {
       "conditions": {
         "items": [
           {
-            "items": "justdynathings:phase_box"
+            "items": "justdynathings:simple_ticker"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdynathings:phase_box_clear_nbt"
+        "recipe": "justdynathings:clear_nbt/simple_ticker"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_phase_box"
+      "has_simple_ticker"
     ]
   ],
   "rewards": {
     "recipes": [
-      "justdynathings:phase_box_clear_nbt"
+      "justdynathings:clear_nbt/simple_ticker"
     ]
   }
 }

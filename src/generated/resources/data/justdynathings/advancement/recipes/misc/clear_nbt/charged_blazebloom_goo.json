@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_eclipse_alloy_anvil": {
+    "has_charged_blazebloom_goo": {
       "conditions": {
         "items": [
           {
-            "items": "justdynathings:eclipse_alloy_anvil"
+            "items": "justdynathings:charged_blazebloom_goo"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdynathings:eclipse_alloy_anvil_clear_nbt"
+        "recipe": "justdynathings:clear_nbt/charged_blazebloom_goo"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_eclipse_alloy_anvil"
+      "has_charged_blazebloom_goo"
     ]
   ],
   "rewards": {
     "recipes": [
-      "justdynathings:eclipse_alloy_anvil_clear_nbt"
+      "justdynathings:clear_nbt/charged_blazebloom_goo"
     ]
   }
 }

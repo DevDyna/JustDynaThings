@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_fluid_mixer": {
+    "has_advanced_ticker": {
       "conditions": {
         "items": [
           {
-            "items": "justdynathings:fluid_mixer"
+            "items": "justdynathings:advanced_ticker"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdynathings:fluid_mixer_clear_nbt"
+        "recipe": "justdynathings:clear_nbt/advanced_ticker"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_fluid_mixer"
+      "has_advanced_ticker"
     ]
   ],
   "rewards": {
     "recipes": [
-      "justdynathings:fluid_mixer_clear_nbt"
+      "justdynathings:clear_nbt/advanced_ticker"
     ]
   }
 }

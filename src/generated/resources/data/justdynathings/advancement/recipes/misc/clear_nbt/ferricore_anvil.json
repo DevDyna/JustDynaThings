@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_blazegold_anvil": {
+    "has_ferricore_anvil": {
       "conditions": {
         "items": [
           {
-            "items": "justdynathings:blazegold_anvil"
+            "items": "justdynathings:ferricore_anvil"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdynathings:blazegold_anvil_clear_nbt"
+        "recipe": "justdynathings:clear_nbt/ferricore_anvil"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_blazegold_anvil"
+      "has_ferricore_anvil"
     ]
   ],
   "rewards": {
     "recipes": [
-      "justdynathings:blazegold_anvil_clear_nbt"
+      "justdynathings:clear_nbt/ferricore_anvil"
     ]
   }
 }

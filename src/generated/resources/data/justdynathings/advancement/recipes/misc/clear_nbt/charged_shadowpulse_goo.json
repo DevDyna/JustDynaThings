@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_stabilizer": {
+    "has_charged_shadowpulse_goo": {
       "conditions": {
         "items": [
           {
-            "items": "justdynathings:stabilizer"
+            "items": "justdynathings:charged_shadowpulse_goo"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdynathings:stabilizer_clear_nbt"
+        "recipe": "justdynathings:clear_nbt/charged_shadowpulse_goo"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_stabilizer"
+      "has_charged_shadowpulse_goo"
     ]
   ],
   "rewards": {
     "recipes": [
-      "justdynathings:stabilizer_clear_nbt"
+      "justdynathings:clear_nbt/charged_shadowpulse_goo"
     ]
   }
 }

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_eclipse_alloy_solar_panel": {
+    "has_stabilizer": {
       "conditions": {
         "items": [
           {
-            "items": "justdynathings:eclipse_alloy_solar_panel"
+            "items": "justdynathings:stabilizer"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdynathings:eclipse_alloy_solar_panel_clear_nbt"
+        "recipe": "justdynathings:clear_nbt/stabilizer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_eclipse_alloy_solar_panel"
+      "has_stabilizer"
     ]
   ],
   "rewards": {
     "recipes": [
-      "justdynathings:eclipse_alloy_solar_panel_clear_nbt"
+      "justdynathings:clear_nbt/stabilizer"
     ]
   }
 }

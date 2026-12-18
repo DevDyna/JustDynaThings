@@ -169,7 +169,7 @@ public class JEIPlugin implements IModPlugin {
                                         @Override
                                         public List<Rect2i> getGuiExtraAreas(BaseMachineScreen<?> screen) {
 
-                                                // TODO PR : #JDT/551
+                                                // TODO PR : #JDT/551 Screen can be overlapped by JEI entries
                                                 // https://github.com/Direwolf20-MC/JustDireThings/pull/551
 
                                                 if (screen instanceof BlockBreakerT2Screen

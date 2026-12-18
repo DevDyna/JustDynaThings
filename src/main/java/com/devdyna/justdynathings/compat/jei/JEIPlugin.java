@@ -29,6 +29,7 @@ import com.direwolf20.justdirethings.setup.JDTRegistration;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
@@ -36,12 +37,15 @@ import mezz.jei.api.registration.IIngredientAliasRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
@@ -54,6 +58,21 @@ public class JEIPlugin implements IModPlugin {
         @Override
         public Identifier getPluginUid() {
                 return x.rl(MODULE_ID, "jei_plugin");
+        }
+
+        @Override
+        public void onRuntimeAvailable(IJeiRuntime runtime) {
+
+                List<RecipeHolder<CraftingRecipe>> list = new ArrayList<>();
+
+                for (var b : zBlocks.zBlockItem.getEntries()) {
+                        var recipe = Client.getRecipeCollector().byKey(
+                                        x.key(Registries.RECIPE, x.rl(MODULE_ID, x.name(b.get()) + "_clear_nbt")));
+                        if (recipe != null && recipe.value() instanceof CraftingRecipe)
+                                list.add((RecipeHolder<CraftingRecipe>) recipe);
+                }
+
+                runtime.getRecipeManager().hideRecipes(RecipeTypes.CRAFTING, list);
         }
 
         @Override

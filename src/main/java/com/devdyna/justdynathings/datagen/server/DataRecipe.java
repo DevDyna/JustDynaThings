@@ -46,7 +46,7 @@ public class DataRecipe extends RecipeProvider {
 
                 zBlocks.zBlockItem.getEntries()
                                 .forEach(i -> shapeless(i.get().asItem(), output,
-                                                x.rl(MODULE_ID, x.name(i.get()) + "_clear_nbt"),
+                                                x.rl(MODULE_ID,"clear_nbt/"+ x.name(i.get())),
                                                 i.get().asItem()));
 
                 shaped(RecipeCategory.MISC, zBlocks.FERRICORE_CLOCK.get(), 1)

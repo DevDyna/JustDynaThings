@@ -40,7 +40,6 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -67,7 +66,7 @@ public class JEIPlugin implements IModPlugin {
 
                 for (var b : zBlocks.zBlockItem.getEntries()) {
                         var recipe = Client.getRecipeCollector().byKey(
-                                        x.key(Registries.RECIPE, x.rl(MODULE_ID, x.name(b.get()) + "_clear_nbt")));
+                                        x.key.recipe(x.rl(MODULE_ID, "clear_nbt/" + x.name(b.get()))));
                         if (recipe != null && recipe.value() instanceof CraftingRecipe)
                                 list.add((RecipeHolder<CraftingRecipe>) recipe);
                 }

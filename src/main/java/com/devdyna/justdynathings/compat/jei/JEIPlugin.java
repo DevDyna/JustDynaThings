@@ -49,7 +49,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.ItemLike;
 
 @JeiPlugin
 public class JEIPlugin implements IModPlugin {
@@ -77,14 +77,13 @@ public class JEIPlugin implements IModPlugin {
         @Override
         public void registerRecipeCatalysts(IRecipeCatalystRegistration r) {
 
-                List<Block> gooBlocks = List.of(
+                r.addCraftingStation(GooSpreadRecipeCategory.TYPE, List.of(
                                 zBlocks.CREATIVE_GOO.get(),
                                 zBlocks.T1_GOO.get(),
                                 zBlocks.T2_GOO.get(),
                                 zBlocks.T3_GOO.get(),
-                                zBlocks.T4_GOO.get());
-
-                gooBlocks.forEach(b -> r.addCraftingStation(GooSpreadRecipeCategory.TYPE, b.asItem()));
+                                zBlocks.T4_GOO.get()).stream().map(ItemLike::asItem)
+                                .toArray(ItemLike[]::new));
 
                 r.addCraftingStation(FuelRecipeCategory.TYPE, JDTRegistration.GeneratorT1_ITEM.get());
                 r.addCraftingStation(RefinedFuelRecipeCategory.TYPE, JDTRegistration.GeneratorFluidT1_ITEM.get());

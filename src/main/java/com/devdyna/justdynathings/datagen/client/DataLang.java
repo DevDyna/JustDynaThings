@@ -13,6 +13,7 @@ import com.devdyna.justdynathings.config.StartupConfig;
 import com.devdyna.justdynathings.init.types.zBlocks;
 import com.devdyna.justdynathings.init.types.zFluids;
 import com.devdyna.justdynathings.init.types.zItems;
+import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.setup.JDTRegistration;
 
 import net.minecraft.data.PackOutput;
@@ -457,6 +458,8 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jei.alias.coal.related", "Coal related");
                 add(MODULE_ID + ".jei.alias.ember.related", "Ember related");
 
+
+                add(JustDireThings.MODID+".guide_name", "Just Dires Guide");
                 add(MODULE_ID+".guide.name", "Just Dires Guide : Chapter 2");
         }
 

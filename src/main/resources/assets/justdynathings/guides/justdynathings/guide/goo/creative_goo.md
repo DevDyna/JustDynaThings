@@ -20,4 +20,4 @@ Tier level : **MAX**
 <BlockImage id="justdynathings:creative_goo" scale="4.0" p:alive="false"/> 
 <BlockImage id="justdynathings:creative_goo" scale="4.0" p:alive="true" />
 
-<RecipeFor id="justdynathings:creative_goo" />
+<Recipe id="justdynathings:creative_goo" />

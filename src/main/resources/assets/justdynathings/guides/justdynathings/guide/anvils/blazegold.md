@@ -14,4 +14,4 @@ An anvil that repair items using [high temperature fluids](https://github.com/De
 
 <BlockImage id="justdynathings:blazegold_anvil" scale="4.0"/>
 
-<RecipeFor id="justdynathings:blazegold_anvil" />
+<Recipe id="justdynathings:blazegold_anvil" />

@@ -457,6 +457,7 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jei.alias.coal.related", "Coal related");
                 add(MODULE_ID + ".jei.alias.ember.related", "Ember related");
 
+                add(MODULE_ID+".guide.name", "Just Dires Guide : Chapter 2");
         }
 
 }

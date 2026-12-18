@@ -14,4 +14,4 @@ An anvil that repair tools with some [catalysts](https://github.com/DevDyna/Just
 
 <BlockImage id="justdynathings:ferricore_anvil" scale="4.0"/>
 
-<RecipeFor id="justdynathings:ferricore_anvil" />
+<Recipe id="justdynathings:ferricore_anvil" />

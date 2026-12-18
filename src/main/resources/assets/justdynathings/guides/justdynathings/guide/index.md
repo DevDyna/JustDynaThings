@@ -1,7 +1,7 @@
 ---
 navigation:
   title: Introduction
-  icon: "minecraft:redstone"
+  icon: "justdynathings:void_crystal"
   position: 0
 ---
 

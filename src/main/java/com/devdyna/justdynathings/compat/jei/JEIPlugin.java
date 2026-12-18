@@ -12,6 +12,7 @@ import com.devdyna.justdynathings.Constants;
 import com.devdyna.justdynathings.compat.jei.categories.*;
 import com.devdyna.justdynathings.compat.jei.utils.*;
 import com.devdyna.justdynathings.config.ServerConfig;
+import com.devdyna.justdynathings.init.builder.adv_energy_transmitter.AdvEnergyTransmitterScreen;
 import com.devdyna.justdynathings.init.builder.fluid_mixer.SimpleFluidMixerScreen;
 import com.devdyna.justdynathings.init.builder.repair_anvils.blazegold.BlazeGoldAnvilScreen;
 import com.devdyna.justdynathings.init.builder.repair_anvils.eclipsealloy.EclipseAlloyAnvilScreen;
@@ -144,13 +145,41 @@ public class JEIPlugin implements IModPlugin {
 
         @Override
         public void registerGuiHandlers(IGuiHandlerRegistration r) {
-                // TODO it must be centred more accuratly
-                r.addGenericGuiContainerHandler(ParadoxMachineScreen.class,
+
+                r.addGenericGuiContainerHandler(BaseMachineScreen.class,
                                 new IGuiContainerHandler<BaseMachineScreen<?>>() {
                                         @Override
-                                        public List<Rect2i> getGuiExtraAreas(BaseMachineScreen<?> s) {
-                                                return List.of(new Rect2i(s.getLeftPos() - 40, s.getTopPos(), 256 + 10,
-                                                                100));
+                                        public List<Rect2i> getGuiExtraAreas(BaseMachineScreen<?> screen) {
+
+                                                // TODO PR : #JDT/551
+                                                // https://github.com/Direwolf20-MC/JustDireThings/pull/551
+
+                                                if (screen instanceof BlockBreakerT2Screen
+                                                                || screen instanceof BlockPlacerT2Screen
+                                                                || screen instanceof ClickerT2Screen
+                                                                || screen instanceof SensorT2Screen
+                                                                || screen instanceof DropperT2Screen
+                                                                || screen instanceof BlockSwapperT2Screen
+                                                                || screen instanceof FluidCollectorT2Screen
+                                                                || screen instanceof FluidPlacerT2Screen
+                                                                || screen instanceof EnergyTransmitterScreen)
+                                                        return List.of(new Rect2i(
+                                                                        screen.getLeftPos() - 30,
+                                                                        screen.getTopPos() - 26,
+                                                                        236, 102));
+
+                                                if (screen instanceof ParadoxMachineScreen)
+                                                        return List.of(new Rect2i(
+                                                                        screen.getLeftPos() - 40,
+                                                                        screen.getTopPos() - 26,
+                                                                        256, 102));
+
+                                                if (screen instanceof AdvEnergyTransmitterScreen)
+                                                        return List.of(new Rect2i(screen.getLeftPos() - 30,
+                                                                        screen.getTopPos() - 26,
+                                                                        236, 102));
+
+                                                return List.of();
                                         }
                                 });
 

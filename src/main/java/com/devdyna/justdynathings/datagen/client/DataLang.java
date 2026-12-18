@@ -224,6 +224,8 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".configuration.simple_ticker_max_fluid_storage", "Simple Ticker max fluid storage");
                 add(MODULE_ID + ".configuration.simple_ticker_max_tick_limit", "Simple Ticker tick limiter");
                 add(MODULE_ID + ".configuration.simple_ticker_locked", "Simple Ticker tick locker");
+                
+                add(MODULE_ID + ".configuration.simple_ticker_tick_rate", "Simple Ticker tick rate");
 
                 add(MODULE_ID + ".configuration.advanced_ticker_energy_every_tick",
                                 "Advanced Ticker energy every tick");

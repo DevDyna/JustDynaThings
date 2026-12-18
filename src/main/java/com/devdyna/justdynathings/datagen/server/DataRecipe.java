@@ -44,6 +44,11 @@ public class DataRecipe extends RecipeProvider {
         @Override
         protected void buildRecipes() {
 
+                zBlocks.zBlockItem.getEntries()
+                                .forEach(i -> shapeless(i.get().asItem(), output,
+                                                x.rl(MODULE_ID,"clear_nbt/"+ x.name(i.get())),
+                                                i.get().asItem()));
+
                 shaped(RecipeCategory.MISC, zBlocks.FERRICORE_CLOCK.get(), 1)
                                 .pattern("ABA")
                                 .pattern("BCB")
@@ -186,11 +191,6 @@ public class DataRecipe extends RecipeProvider {
                                                 JDTRegistration.BlazegoldIngot.get()))
                                 .group(Constants.Wands.Swapper)
                                 .save(output);
-
-                zBlocks.zBlockItem.getEntries()
-                                .forEach(i -> shapeless(i.get().asItem(), output,
-                                                x.rl(MODULE_ID, x.name(i.get()) + "_clear_nbt"),
-                                                i.get().asItem()));
 
                 shaped(RecipeCategory.MISC, zBlocks.T2_GOO.get(), 1)
                                 .pattern("BRB")

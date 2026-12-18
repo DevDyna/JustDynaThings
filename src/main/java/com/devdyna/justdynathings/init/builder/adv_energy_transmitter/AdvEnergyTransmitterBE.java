@@ -82,6 +82,10 @@ public class AdvEnergyTransmitterBE extends EnergyTransmitterBE implements Fluid
 
         if (insert <= 0)
             return 0;
+
+        if (!canExtractMB())
+            return 0;
+
         int extract;
 
         try (var input = Transaction.openRoot()) {
@@ -89,9 +93,6 @@ public class AdvEnergyTransmitterBE extends EnergyTransmitterBE implements Fluid
             input.commit();
         }
         if (extract <= 0)
-            return 0;
-
-        if (!canExtractMB())
             return 0;
 
         extractMBWhenPossible();

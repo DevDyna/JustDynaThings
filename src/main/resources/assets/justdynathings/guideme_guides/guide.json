@@ -1,0 +1,15 @@
+{
+  "item_settings": {
+    "display_name": {
+      "type": "translatable",
+      "translate": "justdynathings.guide.name"
+    },
+    "tooltip_lines": [
+      {
+        "text": "A manual written manually, it make sense?",
+        "color": "dark_gray"
+      }
+    ],
+    "model": "guideme:item/guide_base"
+  }
+}

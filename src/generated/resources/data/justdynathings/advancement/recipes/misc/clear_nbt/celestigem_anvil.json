@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_celestigem_anvil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "justdynathings:celestigem_anvil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "justdynathings:clear_nbt/celestigem_anvil"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_celestigem_anvil"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "justdynathings:clear_nbt/celestigem_anvil"
+    ]
+  }
+}

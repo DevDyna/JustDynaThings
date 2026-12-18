@@ -9,4 +9,4 @@ navigation:
 
 New items with special effects
 
-<CategoryIndex category="wands"></CategoryIndex>
+<SubPages />

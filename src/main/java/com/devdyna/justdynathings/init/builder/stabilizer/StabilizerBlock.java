@@ -2,7 +2,7 @@ package com.devdyna.justdynathings.init.builder.stabilizer;
 
 import javax.annotation.Nullable;
 
-import com.devdyna.cakesticklib.api.aspect.logic.BucketInteraction;
+import com.devdyna.cakesticklib.api.attachments.block.BucketInteraction;
 import com.devdyna.justdynathings.api.block.BaseBlockBE;
 import com.devdyna.justdynathings.init.types.zBlockEntities;
 

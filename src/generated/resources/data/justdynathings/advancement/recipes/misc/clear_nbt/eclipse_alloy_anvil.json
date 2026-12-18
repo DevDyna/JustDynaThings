@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_eclipse_alloy_anvil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "justdynathings:eclipse_alloy_anvil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "justdynathings:clear_nbt/eclipse_alloy_anvil"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_eclipse_alloy_anvil"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "justdynathings:clear_nbt/eclipse_alloy_anvil"
+    ]
+  }
+}

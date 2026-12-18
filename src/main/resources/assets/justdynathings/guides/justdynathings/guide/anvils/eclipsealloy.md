@@ -15,4 +15,4 @@ Also when added a [coolant](https://github.com/DevDyna/JustDynaThings/blob/main/
 
 <BlockImage id="justdynathings:eclipse_alloy_anvil" scale="4.0"/>
 
-<RecipeFor id="justdynathings:eclipse_alloy_anvil" />
+<Recipe id="justdynathings:eclipse_alloy_anvil" />

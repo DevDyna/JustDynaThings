@@ -2,14 +2,18 @@ package com.devdyna.justdynathings.datagen.client;
 
 import static com.devdyna.justdynathings.JustDynaThings.MODULE_ID;
 
+import java.util.List;
+
 import com.devdyna.cakesticklib.api.datagen.LangGenerators;
-import com.devdyna.cakesticklib.api.datagen.LangUtils.TipColors;
+import com.devdyna.cakesticklib.api.utils.TipColors;
+import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.justdynathings.Constants;
 import com.devdyna.justdynathings.Constants.ConfigKeys;
 import com.devdyna.justdynathings.config.StartupConfig;
 import com.devdyna.justdynathings.init.types.zBlocks;
 import com.devdyna.justdynathings.init.types.zFluids;
 import com.devdyna.justdynathings.init.types.zItems;
+import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.setup.JDTRegistration;
 
 import net.minecraft.data.PackOutput;
@@ -24,15 +28,15 @@ public class DataLang extends LanguageProvider implements LangGenerators {
         @Override
         protected void addTranslations() {
 
-                zItems.zItem.getEntries().forEach(i -> addItem(i, named(i)));
-                zItems.zBucketItems.getEntries().forEach(i -> addItem(i, named(i)));
-                zItems.zGooUpgraders.getEntries().forEach(i -> addItem(i, named(i)));
-                zItems.zWands.getEntries().forEach(i -> addItem(i, named(i)));
-                zBlocks.zBlockItem.getEntries().forEach(i -> addBlock(i, named(i)));
-                zBlocks.zBlockFluids.getEntries().forEach(i -> addBlock(i, named(i)));
+                zItems.zItem.getEntries().forEach(i -> addItem(i, x.display(i)));
+                zItems.zBucketItems.getEntries().forEach(i -> addItem(i, x.display(i)));
+                zItems.zGooUpgraders.getEntries().forEach(i -> addItem(i, x.display(i)));
+                zItems.zWands.getEntries().forEach(i -> addItem(i, x.display(i)));
+                zBlocks.zBlockItem.getEntries().forEach(i -> addBlock(i, x.display(i)));
+                zBlocks.zBlockFluids.getEntries().forEach(i -> addBlock(i, x.display(i)));
                 zFluids.zFluidTypes.getEntries().forEach(
                                 f -> add(f.get().getDescriptionId(),
-                                                named(f).replace(" Type", "")));
+                                                x.display(f).replace(" Type", "")));
 
                 add(MODULE_ID + ".invalid_block", "§cInvalid Block");
                 add(MODULE_ID + ".wand.blockstate", TipColors.ITEM_TOOLTIP + "BlockState : ");
@@ -221,6 +225,8 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".configuration.simple_ticker_max_fluid_storage", "Simple Ticker max fluid storage");
                 add(MODULE_ID + ".configuration.simple_ticker_max_tick_limit", "Simple Ticker tick limiter");
                 add(MODULE_ID + ".configuration.simple_ticker_locked", "Simple Ticker tick locker");
+                
+                add(MODULE_ID + ".configuration.simple_ticker_tick_rate", "Simple Ticker tick rate");
 
                 add(MODULE_ID + ".configuration.advanced_ticker_energy_every_tick",
                                 "Advanced Ticker energy every tick");
@@ -432,6 +438,29 @@ public class DataLang extends LanguageProvider implements LangGenerators {
 
                 addConfigTitle("startup_ae2", "Applied Energistics 2 Compat (Startup)");
 
+                add(MODULE_ID + ".jei.alias.time.automation", "Time Crystal budding Automation related");
+
+                // TODO
+                add(MODULE_ID + ".jei.alias.goo.spread_block.automation", "Goo Spreading (Blocks) Automation related");
+                add(MODULE_ID + ".jei.alias.goo.spread_fluid.automation", "Goo Spreading (Fluids) Automation related");
+
+                add(MODULE_ID + ".jei.alias.fluid_drop.automation", "Fluid Drop Automation related");
+
+                var materials = List.of("Iron", "Gold", "Diamond", "Netherite");
+
+                for (var i = 0; i < Constants.Tiers.materials.size(); i++) {
+                        var v = Constants.Tiers.materials.get(i);
+
+                        add(MODULE_ID + ".jei.alias." + v + ".material", x.display(v) + " related");
+                        add(MODULE_ID + ".jei.alias." + v + ".result", materials.get(i) + " related");
+                }
+
+                add(MODULE_ID + ".jei.alias.coal.related", "Coal related");
+                add(MODULE_ID + ".jei.alias.ember.related", "Ember related");
+
+
+                add(JustDireThings.MODID+".guide_name", "Just Dires Guide");
+                add(MODULE_ID+".guide.name", "Just Dires Guide : Chapter 2");
         }
 
 }

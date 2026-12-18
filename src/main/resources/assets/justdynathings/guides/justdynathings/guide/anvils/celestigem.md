@@ -14,4 +14,4 @@ An anvil that repair items using Forge Energy (FE)
 
 <BlockImage id="justdynathings:celestigem_anvil" scale="4.0"/>
 
-<RecipeFor id="justdynathings:celestigem_anvil" />
+<Recipe id="justdynathings:celestigem_anvil" />

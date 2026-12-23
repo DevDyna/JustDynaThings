@@ -25,6 +25,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
+
 //TODO rework and sort to be more clean (due it is now a completly pile of trash!)
 public class Capability {
 
@@ -62,8 +63,6 @@ public class Capability {
                 Block[] FluidMachineBase = {
 
                                 zBlocks.BLACKHOLE.get(),
-
-                                zBlocks.STABILIZER.get(),
 
                                 zBlocks.BLAZEGOLD_ANVIL.get(),
                                 zBlocks.ECLIPSEALLOY_ANVIL.get(),

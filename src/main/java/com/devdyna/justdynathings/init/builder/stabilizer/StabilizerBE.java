@@ -186,7 +186,7 @@ public class StabilizerBE extends BaseMachineBE implements EnergyMachine, FluidM
 
     @Override
     public JustDireFluidTank getFluidTank() {
-        return getData(JDTRegistration.MACHINE_FLUID_HANDLER);
+        return getData(JDTRegistration.PARADOX_FLUID_HANDLER);
     }
 
     @Override

@@ -5,7 +5,6 @@ import java.util.Map;
 
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.justdynathings.api.Actions;
-import com.devdyna.justdynathings.api.DirUtils;
 import com.devdyna.justdynathings.api.be.EnergyCharger;
 import com.devdyna.justdynathings.api.be.EnergyGenerator;
 import com.devdyna.justdynathings.init.types.zBiomeTags;
@@ -56,7 +55,7 @@ public abstract class SolarBaseBE extends BaseMachineBE
             increaseFEWhenPossible(calculateFE());
         }
         if (canExtractFE())
-            Actions.providePowerAdjacent(level, getBlockPos(), cache, calculateFE());
+            Actions.providePowerAdjacent(level, getBlockPos(), cache, calculateFE(),Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN);
 
         if (isActiveRedstone() && canExtractFE())
             chargeFEtoItemStack(level, getBlockPos(), ItemAccess.forHandlerIndex(getMachineHandler(), 0),
@@ -65,8 +64,9 @@ public abstract class SolarBaseBE extends BaseMachineBE
     }
 
     public void updateBlock() {
-        level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(SolarBlockBase.ACTIVE,
-                canGenerateWhen()));
+          if (getBlockState().getValue(SolarBlockBase.ACTIVE) != canGenerateWhen())
+            level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(SolarBlockBase.ACTIVE,
+                    canGenerateWhen()));
     }
 
     /**
@@ -108,12 +108,11 @@ public abstract class SolarBaseBE extends BaseMachineBE
         if (enableMultiPopulator()) {
             int blocks = 1;
 
-            for (BlockPos blockPos : DirUtils.getAround(getBlockPos())) {
-                if (level.getBlockState(blockPos).is(getBlockState().getBlock()))
+            for (var d : Direction.Plane.HORIZONTAL)
+                if (level.getBlockState(getBlockPos().relative(d)).is(getBlockState().getBlock()))
                     blocks++;
-            }
 
-            multiplier *= (blocks / DirUtils.getAround(getBlockPos()).size() + 1);
+            multiplier *= 1 + (blocks / Direction.Plane.HORIZONTAL.length());
         }
 
         if (enableMultiYLevel()) {
@@ -123,11 +122,10 @@ public abstract class SolarBaseBE extends BaseMachineBE
 
             int y = getBlockPos().getY();
 
-            float middle = (min + max) / 2.0f;
+            var middle = (min + max) / 2.0f;
 
-            float unckecked = 1.0f - (((y - middle) / (max - min)) * ((y - middle) / (max - min)) * 4);
-            unckecked = Math.max(unckecked, 0);
-            multiplier *= 0.05f + (1.0f - 0.05f) * (1.0f - unckecked);
+            multiplier *= 0.05f + (1.0f - 0.05f)
+                    * (1.0f - Math.max((1.0f - (((y - middle) / (max - min)) * ((y - middle) / (max - min)) * 4)), 0));
         }
 
         return (int) (FErate() * multiplier);

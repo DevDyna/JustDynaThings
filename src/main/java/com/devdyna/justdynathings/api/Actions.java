@@ -137,6 +137,22 @@ public class Actions {
          */
         public static void providePowerAdjacent(Level level, BlockPos pos,
                         Map<Direction, BlockCapabilityCache<EnergyHandler, Direction>> map, int fe) {
+            providePowerAdjacent(level, pos, map, fe, Direction.values());
+        }
+
+        /**
+         * Provide power at adjacent be blocks
+         * 
+         * @param level
+         * @param pos   generator blockpos
+         * @param map   cache map to store capabilities
+         * @param fe    rate
+         * @param dirs  all of the directions to check when provide power
+         */
+        public static void providePowerAdjacent(Level level, BlockPos pos,
+                        Map<Direction, BlockCapabilityCache<EnergyHandler, Direction>> map, int fe,
+                        Direction... dirs) {
+
 
                 EnergyMachine be = (EnergyMachine) level.getBlockEntity(pos);
 

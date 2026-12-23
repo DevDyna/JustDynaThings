@@ -25,7 +25,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.common.Tags;
 
-
 public class StabilizerBE extends BaseMachineBE implements EnergyMachine, FluidMachine {
 
     public final PoweredMachineContainerData poweredMachineData = new PoweredMachineContainerData(this);
@@ -141,7 +140,7 @@ public class StabilizerBE extends BaseMachineBE implements EnergyMachine, FluidM
     }
 
     public boolean whenConsumeMB() {
-        for (Direction d : Direction.values()) {
+        for (var d : Direction.values()) {
             if (BuddingAmethystBlock.canClusterGrowAtState(level.getBlockState(getGooPos().relative(d)))
                     || (level.getBlockState(getGooPos().relative(d)).is(Tags.Blocks.BUDS)
                             && level.getBlockState(getGooPos().relative(d)).getValue(AmethystClusterBlock.FACING)

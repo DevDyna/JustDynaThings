@@ -1,9 +1,9 @@
 package com.devdyna.justdynathings.init.builder.ferricore_clock;
 
-import com.devdyna.justdynathings.api.DirUtils;
 import com.devdyna.justdynathings.init.types.zBlockEntities;
 import com.direwolf20.justdirethings.common.blockentities.basebe.BaseMachineBE;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -37,8 +37,10 @@ public class FerricoreClockBE extends BaseMachineBE {
                 .setValue(FerricoreClockBlock.ACTIVE,
                         !getBlockState().getValue(FerricoreClockBlock.ACTIVE));
 
-        for (var d : DirUtils.DirProperties.ALL)
-            state.setValue(d, state.getValue(d));
+        for (var d : Direction.values()) {
+            var p = FerricoreClockBlock.getPropByDir(d);
+            state = state.setValue(p, state.getValue(p));
+        }
 
         level.setBlockAndUpdate(getBlockPos(), state);
 

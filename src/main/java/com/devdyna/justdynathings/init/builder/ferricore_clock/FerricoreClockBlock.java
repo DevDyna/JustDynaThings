@@ -109,10 +109,8 @@ public class FerricoreClockBlock extends BaseMachineBlock {
     }
 
     @Override
-    public void openMenu(Player player, BlockPos blockPos) {
-        Actions.openMenu(player,
-                (windowId, playerInventory, playerEntity) -> new FerricoreClockGUI(windowId, playerInventory, blockPos),
-                blockPos);
+    public void openMenu(Player p, BlockPos b) {
+        Actions.openMenu(p, (w, i, e) -> new FerricoreClockGUI(w, i, b), b);
     }
 
     @Override

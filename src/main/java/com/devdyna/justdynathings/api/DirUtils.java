@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 
 //TODO API : move to api replacing DirectionUtil
+@Deprecated
 public class DirUtils {
 
     public static class Directions {

@@ -2,8 +2,7 @@ package com.devdyna.justdynathings.init.builder.stabilizer;
 
 import javax.annotation.Nullable;
 
-import com.devdyna.cakesticklib.api.attachments.block.BucketInteraction;
-import com.devdyna.justdynathings.api.block.BaseBlockBE;
+import com.devdyna.justdynathings.api.block.BaseFluidMachineBlock;
 import com.devdyna.justdynathings.init.types.zBlockEntities;
 
 import com.direwolf20.justdirethings.common.blocks.baseblocks.BaseMachineBlock;
@@ -29,7 +28,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class StabilizerBlock extends BaseBlockBE implements BucketInteraction {
+public class StabilizerBlock extends BaseFluidMachineBlock {
 
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     public static final BooleanProperty ENERGIZED = BooleanProperty.create("energized");
@@ -85,9 +84,19 @@ public class StabilizerBlock extends BaseBlockBE implements BucketInteraction {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hitResult) {
         return bucketAction(stack, state, level, pos, player, hand, hitResult);
+    }
+
+    @Override
+    public boolean isValidBE(BlockEntity arg0) {
+        return false;
+    }
+
+    @Override
+    public void openMenu(Player arg0, BlockPos arg1) {
+
     }
 
 }

@@ -123,14 +123,19 @@ public class StabilizerBE extends BaseMachineBE implements EnergyMachine, FluidM
      * update the blockstate properties
      */
     public void updateBlock() {
-        level.setBlockAndUpdate(getBlockPos(),
-                getBlockState()
-                        .setValue(StabilizerBlock.ENERGIZED, canExtractMB())
-                        .setValue(StabilizerBlock.ACTIVE, canExtractFE())
-                        .setValue(StabilizerBlock.VALID_FACING, whenActive())
-                        .setValue(BlockStateProperties.FACING,
-                                getBlockState()
-                                        .getValue(BlockStateProperties.FACING)));
+
+        var state = getBlockState();
+
+        if (state.getValue(StabilizerBlock.ENERGIZED) != canExtractMB())
+            state = state.setValue(StabilizerBlock.ENERGIZED, !state.getValue(StabilizerBlock.ENERGIZED));
+
+        if (state.getValue(StabilizerBlock.ACTIVE) != canExtractFE())
+            state = state.setValue(StabilizerBlock.ACTIVE, !state.getValue(StabilizerBlock.ACTIVE));
+
+        if (state.getValue(StabilizerBlock.VALID_FACING) != whenActive())
+            state = state.setValue(StabilizerBlock.VALID_FACING, !state.getValue(StabilizerBlock.VALID_FACING));
+
+        level.setBlockAndUpdate(getBlockPos(), state);
     }
 
     public boolean whenActive() {

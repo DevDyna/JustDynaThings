@@ -302,7 +302,7 @@ public class JEIPlugin implements IModPlugin {
                                                 JDTRegistration.RawCoal_T3, JDTRegistration.RawCoal_T4),
                                 MODULE_ID + ".jei.alias.coal.related", MODULE_ID + ".jei.alias.ember.related");
 
-                List.of(Items.COAL, Items.COAL_BLOCK, Items.CHARCOAL).forEach(c -> r.addAliases(c,
+                List.of(Items.COAL, Items.COAL_BLOCK, Items.CHARCOAL, JDTRegistration.CharcoalBlock_ITEM.get()).forEach(c -> r.addAliases(c,
                                 List.of(MODULE_ID + ".jei.alias.coal.related",
                                                 MODULE_ID + ".jei.alias.ember.related")));
 

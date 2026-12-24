@@ -167,7 +167,7 @@ public abstract class SolarBaseBE extends BaseMachineBE
 
     private boolean canSeeSky() {
         return level.canSeeSkyFromBelowWater(getBlockPos().above())
-                && level.getBlockState(getBlockPos().above()).isAir();
+                && (level.getBlockState(getBlockPos().above()).isAir() || !level.getBlockState(getBlockPos().above()).isSolidRender());
     }
 
     private boolean isDayTime() {

@@ -25,7 +25,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.common.Tags;
 
-
 public class StabilizerBE extends BaseMachineBE implements EnergyMachine, FluidMachine {
 
     public final PoweredMachineContainerData poweredMachineData = new PoweredMachineContainerData(this);
@@ -124,14 +123,19 @@ public class StabilizerBE extends BaseMachineBE implements EnergyMachine, FluidM
      * update the blockstate properties
      */
     public void updateBlock() {
-        level.setBlockAndUpdate(getBlockPos(),
-                getBlockState()
-                        .setValue(StabilizerBlock.ENERGIZED, canExtractMB())
-                        .setValue(StabilizerBlock.ACTIVE, canExtractFE())
-                        .setValue(StabilizerBlock.VALID_FACING, whenActive())
-                        .setValue(BlockStateProperties.FACING,
-                                getBlockState()
-                                        .getValue(BlockStateProperties.FACING)));
+
+        var state = getBlockState();
+
+        if (state.getValue(StabilizerBlock.ENERGIZED) != canExtractMB())
+            state = state.setValue(StabilizerBlock.ENERGIZED, !state.getValue(StabilizerBlock.ENERGIZED));
+
+        if (state.getValue(StabilizerBlock.ACTIVE) != canExtractFE())
+            state = state.setValue(StabilizerBlock.ACTIVE, !state.getValue(StabilizerBlock.ACTIVE));
+
+        if (state.getValue(StabilizerBlock.VALID_FACING) != whenActive())
+            state = state.setValue(StabilizerBlock.VALID_FACING, !state.getValue(StabilizerBlock.VALID_FACING));
+
+        level.setBlockAndUpdate(getBlockPos(), state);
     }
 
     public boolean whenActive() {
@@ -141,7 +145,7 @@ public class StabilizerBE extends BaseMachineBE implements EnergyMachine, FluidM
     }
 
     public boolean whenConsumeMB() {
-        for (Direction d : Direction.values()) {
+        for (var d : Direction.values()) {
             if (BuddingAmethystBlock.canClusterGrowAtState(level.getBlockState(getGooPos().relative(d)))
                     || (level.getBlockState(getGooPos().relative(d)).is(Tags.Blocks.BUDS)
                             && level.getBlockState(getGooPos().relative(d)).getValue(AmethystClusterBlock.FACING)
@@ -186,7 +190,7 @@ public class StabilizerBE extends BaseMachineBE implements EnergyMachine, FluidM
 
     @Override
     public JustDireFluidTank getFluidTank() {
-        return getData(JDTRegistration.MACHINE_FLUID_HANDLER);
+        return getData(JDTRegistration.PARADOX_FLUID_HANDLER);
     }
 
     @Override

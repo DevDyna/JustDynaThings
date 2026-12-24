@@ -68,6 +68,7 @@ public class SimpleTickerBE extends BaseMachineBE implements EnergyMachine, Flui
     }
 
     public void checkState(BlockPos pos) {
+        if(getBlockState().getValue(SimpleTickerBlock.ACTIVE) != (canExtractFE() && canExtractMB() && isActiveRedstone()))
         level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(SimpleTickerBlock.ACTIVE,
                 canExtractFE() && canExtractMB() && isActiveRedstone()));
     }

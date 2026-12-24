@@ -4,7 +4,6 @@ import javax.annotation.Nullable;
 
 import com.devdyna.cakesticklib.api.RandomUtil;
 import com.devdyna.justdynathings.api.Actions;
-import com.devdyna.justdynathings.api.DirUtils;
 import com.devdyna.justdynathings.config.ServerConfig;
 import com.direwolf20.justdirethings.common.blocks.baseblocks.BaseMachineBlock;
 import com.direwolf20.justdirethings.util.ModTags;
@@ -25,12 +24,20 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class FerricoreClockBlock extends BaseMachineBlock {
 
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
+
+    public static final BooleanProperty DOWN = BlockStateProperties.DOWN;
+    public static final BooleanProperty UP = BlockStateProperties.UP;
+    public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
+    public static final BooleanProperty SOUTH = BlockStateProperties.SOUTH;
+    public static final BooleanProperty WEST = BlockStateProperties.WEST;
+    public static final BooleanProperty EAST = BlockStateProperties.EAST;
 
     public FerricoreClockBlock(Properties p) {
         super(p
@@ -43,7 +50,7 @@ public class FerricoreClockBlock extends BaseMachineBlock {
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
             BlockHitResult hitResult) {
-        var value = state.getValue(DirUtils.getPropByDir(hitResult.getDirection()));
+        var value = state.getValue(getPropByDir(hitResult.getDirection()));
         var item = player.getMainHandItem();
 
         if (player.isCrouching() &&
@@ -54,7 +61,7 @@ public class FerricoreClockBlock extends BaseMachineBlock {
             return InteractionResult.SUCCESS;
         } else {
             level.setBlockAndUpdate(pos,
-                    state.setValue(DirUtils.getPropByDir(hitResult.getDirection()),
+                    state.setValue(getPropByDir(hitResult.getDirection()),
                             !value.booleanValue()));
 
             applySound(level, player, pos, value);
@@ -82,15 +89,15 @@ public class FerricoreClockBlock extends BaseMachineBlock {
     @Override
     protected int getSignal(BlockState b, BlockGetter g, BlockPos p, Direction d) {
         return b.getValue(ACTIVE).booleanValue()
-                && b.getValue(DirUtils.getPropByDir(d.getOpposite())).booleanValue()
+                && b.getValue(getPropByDir(d.getOpposite())).booleanValue()
                         ? 15
                         : 0;
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext c) {
-        for (var face : DirUtils.DirProperties.ALL)
-            defaultBlockState().setValue(face, false);
+        for (var face : Direction.values())
+            defaultBlockState().setValue(getPropByDir(face), false);
 
         return defaultBlockState().setValue(ACTIVE, false);
 
@@ -98,9 +105,29 @@ public class FerricoreClockBlock extends BaseMachineBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(DirUtils.DirProperties.ALL);
+        b.add(ALL);
         b.add(ACTIVE);
     }
+
+    public static BooleanProperty getPropByDir(Direction d) {
+        return switch (d) {
+            case DOWN -> BlockStateProperties.DOWN;
+            case UP -> BlockStateProperties.UP;
+            case NORTH -> BlockStateProperties.NORTH;
+            case SOUTH -> BlockStateProperties.SOUTH;
+            case WEST -> BlockStateProperties.WEST;
+            case EAST -> BlockStateProperties.EAST;
+        };
+    }
+
+   public final static BooleanProperty[] ALL = {
+                BlockStateProperties.DOWN,
+                BlockStateProperties.UP,
+                BlockStateProperties.NORTH,
+                BlockStateProperties.SOUTH,
+                BlockStateProperties.WEST,
+                BlockStateProperties.EAST
+        };
 
     @Nullable
     @Override
@@ -109,10 +136,8 @@ public class FerricoreClockBlock extends BaseMachineBlock {
     }
 
     @Override
-    public void openMenu(Player player, BlockPos blockPos) {
-        Actions.openMenu(player,
-                (windowId, playerInventory, playerEntity) -> new FerricoreClockGUI(windowId, playerInventory, blockPos),
-                blockPos);
+    public void openMenu(Player p, BlockPos b) {
+        Actions.openMenu(p, (w, i, e) -> new FerricoreClockGUI(w, i, b), b);
     }
 
     @Override

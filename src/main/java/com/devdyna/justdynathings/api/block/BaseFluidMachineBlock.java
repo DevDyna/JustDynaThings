@@ -12,31 +12,28 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
+public abstract class BaseFluidMachineBlock extends BaseMachineBlock implements BucketInteraction {
 
-public abstract class BaseFluidMachineBlock extends BaseMachineBlock implements BucketInteraction{
-
-    public BaseFluidMachineBlock(Properties properties) {
-        super(properties);
+    public BaseFluidMachineBlock(Properties p) {
+        super(p);
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hitResult) {
         return bucketAction(stack, state, level, pos, player, hand, hitResult);
     }
 
     @Override
-    public InteractionResult executeWhenEmpty(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    public InteractionResult executeWhenNotBucket(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hitResult) {
-        openMenu(player, pos);
-        return InteractionResult.SUCCESS;
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     @Override
-    public InteractionResult executeWhenNotBucket(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    public InteractionResult executeWhenEmpty(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hitResult) {
-        openMenu(player, pos);
-        return InteractionResult.SUCCESS;
+        return this.useWithoutItem(state, level, pos, player, hitResult);
     }
 
 }

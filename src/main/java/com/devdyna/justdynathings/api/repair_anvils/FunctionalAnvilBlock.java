@@ -93,7 +93,7 @@ public abstract class FunctionalAnvilBlock extends BaseFluidMachineBlock {
     public abstract boolean supportFluidContent();
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (supportFluidContent())
             return bucketAction(stack, state, level, pos, player, hand, hitResult);

@@ -253,7 +253,7 @@ public class ServerConfig {
 
                 STABILIZER_FE_CAPACITY = BUILDER
                                 .comment(ConfigKeys.Display.FE_MAX)
-                                .defineInRange(Blocks.Stabilizer + ConfigKeys.Values.FE_MAX, 10000, 1,
+                                .defineInRange(Blocks.Stabilizer + ConfigKeys.Values.FE_MAX, 100000, 1,
                                                 Integer.MAX_VALUE);
                 STABILIZER_FE_COST = BUILDER
                                 .comment(ConfigKeys.Display.FE_RATE)

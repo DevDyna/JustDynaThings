@@ -58,8 +58,6 @@ public class Capabilities {
                                 zBlocks.BLACKHOLE.get(),
                                 zBlocks.THERMOGEN.get(),
 
-                                zBlocks.STABILIZER.get(),
-
                                 zBlocks.BLAZEGOLD_ANVIL.get(),
                                 zBlocks.ECLIPSEALLOY_ANVIL.get(),
 

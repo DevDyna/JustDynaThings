@@ -141,7 +141,7 @@ public class StabilizerBE extends BaseMachineBE implements EnergyMachine, FluidM
 
     @Override
     public FluidTank getFluidTank() {
-        return getData(Registration.MACHINE_FLUID_HANDLER);
+        return getData(Registration.PARADOX_FLUID_HANDLER);
     }
 
     @Override

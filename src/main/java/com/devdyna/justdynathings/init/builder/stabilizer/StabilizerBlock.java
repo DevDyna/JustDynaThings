@@ -89,6 +89,18 @@ public class StabilizerBlock extends BaseFluidMachineBlock {
         return bucketAction(stack, state, level, pos, player, hand, hitResult);
     }
 
+    //when placed a Block item it doesn't fire client side
+
+    public InteractionResult executeWhenEmpty(ItemStack stack, BlockState state, Level level, BlockPos pos,
+            Player player, InteractionHand hand, BlockHitResult hitResult) {
+        return InteractionResult.FAIL;
+    }
+
+    public InteractionResult executeWhenNotBucket(ItemStack stack, BlockState state, Level level, BlockPos pos,
+            Player player, InteractionHand hand, BlockHitResult hitResult) {
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
     @Override
     public boolean isValidBE(BlockEntity arg0) {
         return false;

@@ -137,7 +137,7 @@ public class Actions {
          */
         public static void providePowerAdjacent(Level level, BlockPos pos,
                         Map<Direction, BlockCapabilityCache<EnergyHandler, Direction>> map, int fe) {
-            providePowerAdjacent(level, pos, map, fe, Direction.values());
+                providePowerAdjacent(level, pos, map, fe, Direction.values());
         }
 
         /**
@@ -152,7 +152,6 @@ public class Actions {
         public static void providePowerAdjacent(Level level, BlockPos pos,
                         Map<Direction, BlockCapabilityCache<EnergyHandler, Direction>> map, int fe,
                         Direction... dirs) {
-
 
                 EnergyMachine be = (EnergyMachine) level.getBlockEntity(pos);
 
@@ -187,11 +186,11 @@ public class Actions {
                                 }
 
                                 if (!invalid) {
-                                        var real = be.extractEnergy(fe, false);
+                                        var insered = 0;
 
                                         try (var tx = Transaction.openRoot()) {
 
-                                                var insered = cap.insert(real, tx);
+                                                insered = cap.insert(fe, tx);
 
                                                 if (insered <= 0) {
                                                         invalid = true;
@@ -199,6 +198,8 @@ public class Actions {
                                                 } else
                                                         tx.commit();
                                         }
+
+                                        be.extractEnergy(insered, false);
                                 }
 
                                 if (invalid) {

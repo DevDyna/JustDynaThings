@@ -1,4 +1,4 @@
-package com.devdyna.justdynathings.init.builder.fluid_mixer;
+package com.devdyna.justdynathings.init.builder.fluid_mixer.simple;
 
 import static com.devdyna.justdynathings.JustDynaThings.MODULE_ID;
 

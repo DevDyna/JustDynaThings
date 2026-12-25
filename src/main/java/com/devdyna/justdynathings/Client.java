@@ -15,7 +15,7 @@ import com.devdyna.justdynathings.init.builder.adv_energy_transmitter.AdvEnergyT
 import com.devdyna.justdynathings.init.builder.adv_energy_transmitter.AdvEnergyTransmitterScreen;
 import com.devdyna.justdynathings.init.builder.black_hole.BlackHoleScreen;
 import com.devdyna.justdynathings.init.builder.ferricore_clock.FerricoreClockScreen;
-import com.devdyna.justdynathings.init.builder.fluid_mixer.SimpleFluidMixerScreen;
+import com.devdyna.justdynathings.init.builder.fluid_mixer.simple.SimpleFluidMixerScreen;
 import com.devdyna.justdynathings.init.builder.goo.creative.CreativeGooRender;
 import com.devdyna.justdynathings.init.builder.repair_anvils.blazegold.BlazeGoldAnvilScreen;
 import com.devdyna.justdynathings.init.builder.repair_anvils.celestigem.CelestiGemAnvilScreen;

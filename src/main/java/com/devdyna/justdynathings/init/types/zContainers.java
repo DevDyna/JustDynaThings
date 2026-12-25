@@ -5,7 +5,7 @@ import com.devdyna.justdynathings.JustDynaThings;
 import com.devdyna.justdynathings.init.builder.adv_energy_transmitter.AdvEnergyTransmitterGUI;
 import com.devdyna.justdynathings.init.builder.black_hole.BlackHoleGUI;
 import com.devdyna.justdynathings.init.builder.ferricore_clock.FerricoreClockGUI;
-import com.devdyna.justdynathings.init.builder.fluid_mixer.SimpleFluidMixerGUI;
+import com.devdyna.justdynathings.init.builder.fluid_mixer.simple.SimpleFluidMixerGUI;
 import com.devdyna.justdynathings.init.builder.repair_anvils.blazegold.BlazeGoldAnvilGUI;
 import com.devdyna.justdynathings.init.builder.repair_anvils.celestigem.CelestiGemAnvilGUI;
 import com.devdyna.justdynathings.init.builder.repair_anvils.eclipsealloy.EclipseAlloyAnvilGUI;

@@ -6,7 +6,7 @@ import com.devdyna.justdynathings.JustDynaThings;
 import com.devdyna.justdynathings.init.builder.adv_energy_transmitter.AdvEnergyTransmitterBE;
 import com.devdyna.justdynathings.init.builder.black_hole.BlackHoleBE;
 import com.devdyna.justdynathings.init.builder.ferricore_clock.FerricoreClockBE;
-import com.devdyna.justdynathings.init.builder.fluid_mixer.SimpleFluidMixerBE;
+import com.devdyna.justdynathings.init.builder.fluid_mixer.simple.SimpleFluidMixerBE;
 import com.devdyna.justdynathings.init.builder.goo.creative.CreativeGooBE;
 import com.devdyna.justdynathings.init.builder.goo.energy.blazebloom.BlazebloomEnergyGooBE;
 import com.devdyna.justdynathings.init.builder.goo.energy.primogel.PrimogelEnergyGooBE;

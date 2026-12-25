@@ -8,7 +8,7 @@ import com.devdyna.justdynathings.init.builder.PhaseBox;
 import com.devdyna.justdynathings.init.builder.adv_energy_transmitter.AdvEnergyTransmitterBlock;
 import com.devdyna.justdynathings.init.builder.black_hole.BlackHoleBlock;
 import com.devdyna.justdynathings.init.builder.ferricore_clock.FerricoreClockBlock;
-import com.devdyna.justdynathings.init.builder.fluid_mixer.SimpleFluidMixerBlock;
+import com.devdyna.justdynathings.init.builder.fluid_mixer.simple.SimpleFluidMixerBlock;
 import com.devdyna.justdynathings.init.builder.goo.creative.CreativeGoo;
 import com.devdyna.justdynathings.init.builder.goo.energy.blazebloom.BlazebloomEnergyGooBlock;
 import com.devdyna.justdynathings.init.builder.goo.energy.primogel.PrimogelEnergyGooBlock;

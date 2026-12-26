@@ -80,10 +80,10 @@ public class StabilizerBE extends BaseMachineBE implements EnergyMachine, FluidM
 
         if (related instanceof BuddingAmethystBlock) {
 
-            extractFEWhenPossible();
-
             if (!canExtractMB())
                 return;
+
+            extractFEWhenPossible();
 
             if (related instanceof TimeCrystalBuddingBlock time) {
 

@@ -16,6 +16,7 @@ import com.devdyna.justdynathings.init.builder.GooUpgrader;
 import com.devdyna.justdynathings.init.builder.PickerWand;
 import com.devdyna.justdynathings.init.builder.SwapperWand;
 import com.devdyna.justdynathings.init.builder.adv_energy_transmitter.AdvEnergyTransmitterBlock;
+import com.devdyna.justdynathings.init.builder.fluid_mixer.advanced.AdvancedFluidMixerBlock;
 import com.devdyna.justdynathings.init.builder.fluid_mixer.simple.SimpleFluidMixerBlock;
 import com.devdyna.justdynathings.init.builder.goo.creative.CreativeGoo;
 import com.devdyna.justdynathings.init.builder.stabilizer.StabilizerBlock;
@@ -191,6 +192,11 @@ public class ItemToolTipped {
                 if (isBlock && block instanceof SimpleFluidMixerBlock) {
                         tip.add(ToolTipHelper.INDEX,
                                         Component.translatable(MODULE_ID + "." + Constants.Blocks.FluidMixer.BASE));
+                }
+
+                if (isBlock && block instanceof AdvancedFluidMixerBlock) {
+                        tip.add(ToolTipHelper.INDEX,
+                                        Component.translatable(MODULE_ID + "." + Constants.Blocks.FluidMixer.Advanced));
                 }
 
                 if (isBlock && block instanceof FunctionalAnvilBlock anvil) {

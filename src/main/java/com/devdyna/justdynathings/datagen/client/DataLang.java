@@ -63,6 +63,9 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + "." + Constants.Blocks.FluidMixer.BASE,
                                 TipColors.ITEM_TOOLTIP + "Convert fluids to others based on Fluid Drop recipes");
 
+                add(MODULE_ID + "." + Constants.Blocks.FluidMixer.Advanced,
+                                TipColors.ITEM_TOOLTIP + "Has multiple tanks");
+
                 // generic type tooltips
                 add(MODULE_ID + "." + Constants.GooType + ".energy",
                                 "§cProvide energy to active it");
@@ -225,7 +228,7 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".configuration.simple_ticker_max_fluid_storage", "Simple Ticker max fluid storage");
                 add(MODULE_ID + ".configuration.simple_ticker_max_tick_limit", "Simple Ticker tick limiter");
                 add(MODULE_ID + ".configuration.simple_ticker_locked", "Simple Ticker tick locker");
-                
+
                 add(MODULE_ID + ".configuration.simple_ticker_tick_rate", "Simple Ticker tick rate");
 
                 add(MODULE_ID + ".configuration.advanced_ticker_energy_every_tick",
@@ -458,9 +461,8 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".jei.alias.coal.related", "Coal related");
                 add(MODULE_ID + ".jei.alias.ember.related", "Ember related");
 
-
-                add(JustDireThings.MODID+".guide_name", "Just Dires Guide");
-                add(MODULE_ID+".guide.name", "Just Dires Guide : Chapter 2");
+                add(JustDireThings.MODID + ".guide_name", "Just Dires Guide");
+                add(MODULE_ID + ".guide.name", "Just Dires Guide : Chapter 2");
         }
 
 }

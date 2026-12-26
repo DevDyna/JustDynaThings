@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "justdynathings:block/fluid_mixer/advanced",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "justdynathings:block/fluid_mixer/advanced"
+    },
+    "facing=south": {
+      "model": "justdynathings:block/fluid_mixer/advanced"
+    },
+    "facing=west": {
+      "model": "justdynathings:block/fluid_mixer/advanced",
+      "y": 90
+    }
+  }
+}

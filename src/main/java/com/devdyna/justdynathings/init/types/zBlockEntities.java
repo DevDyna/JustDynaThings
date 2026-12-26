@@ -6,6 +6,7 @@ import com.devdyna.justdynathings.JustDynaThings;
 import com.devdyna.justdynathings.init.builder.adv_energy_transmitter.AdvEnergyTransmitterBE;
 import com.devdyna.justdynathings.init.builder.black_hole.BlackHoleBE;
 import com.devdyna.justdynathings.init.builder.ferricore_clock.FerricoreClockBE;
+import com.devdyna.justdynathings.init.builder.fluid_mixer.advanced.AdvancedFluidMixerBE;
 import com.devdyna.justdynathings.init.builder.fluid_mixer.simple.SimpleFluidMixerBE;
 import com.devdyna.justdynathings.init.builder.goo.creative.CreativeGooBE;
 import com.devdyna.justdynathings.init.builder.goo.energy.blazebloom.BlazebloomEnergyGooBE;
@@ -128,9 +129,13 @@ public class zBlockEntities {
             .createBlockEntity(Constants.Anvils.t4,zTiles,
                     EclipseAlloyAnvilBE::new, zBlocks.ECLIPSEALLOY_ANVIL);
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SimpleFluidMixerBE>> FLUID_MIXER = RegistryUtils
-            .createBlockEntity(Constants.Blocks.FluidMixer,zTiles,
-                    SimpleFluidMixerBE::new, zBlocks.FLUID_MIXER);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SimpleFluidMixerBE>> SIMPLE_FLUID_MIXER = RegistryUtils
+            .createBlockEntity(Constants.Blocks.FluidMixer.Simple,zTiles,
+                    SimpleFluidMixerBE::new, zBlocks.SIMPLE_FLUID_MIXER);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AdvancedFluidMixerBE>> ADVANCED_FLUID_MIXER = RegistryUtils
+            .createBlockEntity(Constants.Blocks.FluidMixer.Advanced,zTiles,
+                    AdvancedFluidMixerBE::new, zBlocks.ADVANCED_FLUID_MIXER);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AdvEnergyTransmitterBE>> ADVANCED_ENERGY_TRANSMITTER = RegistryUtils
             .createBlockEntity(Constants.Blocks.AdvancedEnergyTransmitter,zTiles,

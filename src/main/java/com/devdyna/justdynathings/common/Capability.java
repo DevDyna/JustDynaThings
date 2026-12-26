@@ -5,6 +5,7 @@ import com.devdyna.cakesticklib.api.utils.ArrayUtils;
 import com.devdyna.cakesticklib.api.utils.ModAddonUtil;
 import com.devdyna.justdynathings.api.be.EnergyMachine;
 import com.devdyna.justdynathings.api.be.FluidMachine;
+import com.devdyna.justdynathings.api.be.RestrictedStorage;
 import com.devdyna.justdynathings.config.StartupConfig;
 import com.devdyna.justdynathings.init.builder.adv_energy_transmitter.AdvEnergyTransmitterBE;
 import com.devdyna.justdynathings.init.types.zBlocks;
@@ -42,6 +43,13 @@ public class Capability {
                                 zBlocks.ADVANCED_ENERGY_TRANSMITTER.get()
                 };
 
+                Block[] RestrictedItemMachines = {
+                                zBlocks.ADVANCED_FLUID_MIXER.get()
+                };
+                Block[] RestrictedFluidMachines = {
+                                zBlocks.ADVANCED_FLUID_MIXER.get()
+                };
+
                 Block[] EnergyMachineBase = {
 
                                 zBlocks.CELESTIGEM_ANVIL.get(),
@@ -57,7 +65,8 @@ public class Capability {
                                 zBlocks.T3_GOO.get(),
                                 zBlocks.T4_GOO.get(),
 
-                                zBlocks.BLACKHOLE.get()
+                                zBlocks.BLACKHOLE.get(),
+                                zBlocks.ADVANCED_FLUID_MIXER.get()
                 };
 
                 Block[] FluidMachineBase = {
@@ -67,7 +76,7 @@ public class Capability {
                                 zBlocks.BLAZEGOLD_ANVIL.get(),
                                 zBlocks.ECLIPSEALLOY_ANVIL.get(),
 
-                                zBlocks.FLUID_MIXER.get()
+                                zBlocks.SIMPLE_FLUID_MIXER.get()
                 };
 
                 Block[] ItemStackMachineBase = {
@@ -84,7 +93,7 @@ public class Capability {
                                 zBlocks.CELESTIGEM_SOLARGEN.get(),
                                 zBlocks.ECLIPSEALLOY_SOLARGEN.get(),
 
-                                zBlocks.FLUID_MIXER.get()
+                                zBlocks.SIMPLE_FLUID_MIXER.get()
 
                 };
 
@@ -176,6 +185,20 @@ public class Capability {
                                                                 ? be.getData(zHandlers.PORTAL_FLUID_HANDLER)
                                                                 : null,
                                 PortalFluidMachines);
+
+                event.registerBlock(Capabilities.Fluid.BLOCK,
+                                (level, pos, state, be,
+                                                side) -> (be instanceof RestrictedStorage.Fluid h)
+                                                                ? h.getFluidStorage()
+                                                                : null,
+                                RestrictedFluidMachines);
+
+                event.registerBlock(Capabilities.Item.BLOCK,
+                                (level, pos, state, be,
+                                                side) -> (be instanceof RestrictedStorage.Item h)
+                                                                ? h.getItemStorage()
+                                                                : null,
+                                RestrictedItemMachines);
 
                 event.registerBlock(Capabilities.Energy.BLOCK,
                                 (level, pos, state, be, side) -> {

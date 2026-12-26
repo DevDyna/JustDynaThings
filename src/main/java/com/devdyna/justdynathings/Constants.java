@@ -2,7 +2,6 @@ package com.devdyna.justdynathings;
 
 import java.util.List;
 
-
 public class Constants {
 
     public static String CreativeTab = "creative_tab";
@@ -31,15 +30,22 @@ public class Constants {
         public static String Stabilizer = "stabilizer";
         // public static String Ticker = "ticker";
         public static String ThermoGen = "thermo_generator";
-        public static String FluidMixer = "fluid_mixer";
+
         public static String BlackHole = "blackhole";
         public static String AdvancedEnergyTransmitter = "advanced_energy_transmitter";
 
-        public class Ticker{
+        public class Ticker {
             public static String BASE = "ticker";
 
-            public static String Simple = "simple_"+BASE;
-            public static String Advanced = "advanced_"+BASE;
+            public static String Simple = "simple_" + BASE;
+            public static String Advanced = "advanced_" + BASE;
+        }
+
+        public class FluidMixer {
+            public static String BASE = "fluid_mixer";
+
+            public static String Simple = "simple_" + BASE;
+            public static String Advanced = "advanced_" + BASE;
         }
     }
 
@@ -85,8 +91,7 @@ public class Constants {
 
     public static String BuddingType = "echoing_budding";
 
-   
-@Deprecated
+    @Deprecated
     public class DataMaps {
         public class Anvils {
             public static String anvil = "anvils/";

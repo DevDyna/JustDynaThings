@@ -15,6 +15,7 @@ import com.devdyna.justdynathings.init.builder.adv_energy_transmitter.AdvEnergyT
 import com.devdyna.justdynathings.init.builder.adv_energy_transmitter.AdvEnergyTransmitterScreen;
 import com.devdyna.justdynathings.init.builder.black_hole.BlackHoleScreen;
 import com.devdyna.justdynathings.init.builder.ferricore_clock.FerricoreClockScreen;
+import com.devdyna.justdynathings.init.builder.fluid_mixer.advanced.AdvancedFluidMixerScreen;
 import com.devdyna.justdynathings.init.builder.fluid_mixer.simple.SimpleFluidMixerScreen;
 import com.devdyna.justdynathings.init.builder.goo.creative.CreativeGooRender;
 import com.devdyna.justdynathings.init.builder.repair_anvils.blazegold.BlazeGoldAnvilScreen;
@@ -81,7 +82,8 @@ public class Client {
         event.register(zContainers.CELESTIGEM_SOLAR_PANEL.get(), SolarPanelScreen<CelestigemSolarPanelGUI>::new);
         event.register(zContainers.ECLIPSEALLOY_SOLAR_PANEL.get(), SolarPanelScreen<EclipseAlloySolarPanelGUI>::new);
 
-        event.register(zContainers.FLUID_MIXER.get(), SimpleFluidMixerScreen::new);
+        event.register(zContainers.SIMPLE_FLUID_MIXER.get(), SimpleFluidMixerScreen::new);
+        event.register(zContainers.ADVANCED_FLUID_MIXER.get(), AdvancedFluidMixerScreen::new);
 
         event.register(zContainers.ADVANCED_ENERGY_TRANSMITTER.get(), AdvEnergyTransmitterScreen::new);
     }

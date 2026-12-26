@@ -397,7 +397,7 @@ public class DataRecipe extends RecipeProvider {
                                                 has(JDTRegistration.TimeCrystal.get()))
                                 .save(output);
 
-                shaped(RecipeCategory.MISC, zBlocks.FLUID_MIXER.get())
+                shaped(RecipeCategory.MISC, zBlocks.SIMPLE_FLUID_MIXER.get())
                                 .pattern("RLR")
                                 .pattern("RCR")
                                 .pattern("FPF")
@@ -408,6 +408,19 @@ public class DataRecipe extends RecipeProvider {
                                 .define('C', JDTRegistration.Celestigem.get())
                                 .unlockedBy(getHasName(JDTRegistration.Celestigem.get()),
                                                 has(JDTRegistration.Celestigem.get()))
+                                .save(output);
+
+                shaped(RecipeCategory.MISC, zBlocks.ADVANCED_FLUID_MIXER.get())
+                                .pattern("RTR")
+                                .pattern("RMR")
+                                .pattern("BPB")
+                                .define('B', JDTRegistration.BlazegoldIngot.get())
+                                .define('R', Tags.Items.DUSTS_GLOWSTONE)
+                                .define('T', JDTRegistration.TimeCrystal.get())
+                                .define('P', JDTRegistration.REFINED_T3_FLUID_BUCKET.get())
+                                .define('M', zBlocks.SIMPLE_FLUID_MIXER.get())
+                                .unlockedBy(getHasName(JDTRegistration.TimeCrystal.get()),
+                                                has(JDTRegistration.TimeCrystal.get()))
                                 .save(output);
 
                 // TODO content

@@ -60,7 +60,7 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + "." + Constants.Anvils.t4,
                                 TipColors.ITEM_TOOLTIP + "Repair items using Time Fluid");
 
-                add(MODULE_ID + "." + Constants.Blocks.FluidMixer,
+                add(MODULE_ID + "." + Constants.Blocks.FluidMixer.BASE,
                                 TipColors.ITEM_TOOLTIP + "Convert fluids to others based on Fluid Drop recipes");
 
                 // generic type tooltips

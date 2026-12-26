@@ -49,7 +49,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.ItemLike;
 
 @JeiPlugin
 public class JEIPlugin implements IModPlugin {
@@ -77,13 +76,12 @@ public class JEIPlugin implements IModPlugin {
         @Override
         public void registerRecipeCatalysts(IRecipeCatalystRegistration r) {
 
-                r.addCraftingStation(GooSpreadRecipeCategory.TYPE, List.of(
+                r.addCraftingStation(GooSpreadRecipeCategory.TYPE,
                                 zBlocks.CREATIVE_GOO.get(),
                                 zBlocks.T1_GOO.get(),
                                 zBlocks.T2_GOO.get(),
                                 zBlocks.T3_GOO.get(),
-                                zBlocks.T4_GOO.get()).stream().map(ItemLike::asItem)
-                                .toArray(ItemLike[]::new));
+                                zBlocks.T4_GOO.get());
 
                 r.addCraftingStation(FuelRecipeCategory.TYPE, JDTRegistration.GeneratorT1_ITEM.get());
                 r.addCraftingStation(RefinedFuelRecipeCategory.TYPE, JDTRegistration.GeneratorFluidT1_ITEM.get());
@@ -92,7 +90,8 @@ public class JEIPlugin implements IModPlugin {
                 r.addCraftingStation(BlazeGoldAnvilCategory.TYPE, zBlocks.BLAZEGOLD_ANVIL.get());
                 r.addCraftingStation(EclipseAlloyAnvilCategory.TYPE, zBlocks.ECLIPSEALLOY_ANVIL.get());
 
-                r.addCraftingStation(FluidDropRecipeCategory.TYPE, zBlocks.FLUID_MIXER.get());
+                r.addCraftingStation(FluidDropRecipeCategory.TYPE, zBlocks.SIMPLE_FLUID_MIXER.get(),
+                                zBlocks.ADVANCED_FLUID_MIXER.get());
 
         }
 
@@ -266,7 +265,7 @@ public class JEIPlugin implements IModPlugin {
                                 MODULE_ID + ".jei.alias.time.automation");
 
                 JEIAliasesHelper.addAlias(r,
-                                List.of(zBlocks.FLUID_MIXER),
+                                List.of(zBlocks.SIMPLE_FLUID_MIXER, zBlocks.ADVANCED_FLUID_MIXER),
                                 MODULE_ID + ".jei.alias.fluid_drop.automation");
 
                 r.addAlias(Items.IRON_BLOCK, MODULE_ID + ".jei.alias." + Constants.Tiers.ferricore + ".material");
@@ -302,9 +301,10 @@ public class JEIPlugin implements IModPlugin {
                                                 JDTRegistration.RawCoal_T3, JDTRegistration.RawCoal_T4),
                                 MODULE_ID + ".jei.alias.coal.related", MODULE_ID + ".jei.alias.ember.related");
 
-                List.of(Items.COAL, Items.COAL_BLOCK, Items.CHARCOAL, JDTRegistration.CharcoalBlock_ITEM.get()).forEach(c -> r.addAliases(c,
-                                List.of(MODULE_ID + ".jei.alias.coal.related",
-                                                MODULE_ID + ".jei.alias.ember.related")));
+                List.of(Items.COAL, Items.COAL_BLOCK, Items.CHARCOAL, JDTRegistration.CharcoalBlock_ITEM.get())
+                                .forEach(c -> r.addAliases(c,
+                                                List.of(MODULE_ID + ".jei.alias.coal.related",
+                                                                MODULE_ID + ".jei.alias.ember.related")));
 
         }
 

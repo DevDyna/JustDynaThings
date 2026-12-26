@@ -190,7 +190,7 @@ public class ItemToolTipped {
 
                 if (isBlock && block instanceof SimpleFluidMixerBlock) {
                         tip.add(ToolTipHelper.INDEX,
-                                        Component.translatable(MODULE_ID + "." + Constants.Blocks.FluidMixer));
+                                        Component.translatable(MODULE_ID + "." + Constants.Blocks.FluidMixer.BASE));
                 }
 
                 if (isBlock && block instanceof FunctionalAnvilBlock anvil) {

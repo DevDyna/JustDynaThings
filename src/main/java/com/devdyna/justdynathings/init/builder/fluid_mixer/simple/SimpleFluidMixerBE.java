@@ -18,12 +18,15 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 
 public class SimpleFluidMixerBE extends BaseMachineBE implements RedstoneControlledBE, FluidMachine {
 
     public final FluidContainerData fluidContainerData = new FluidContainerData(this);
     public final RedstoneControlData redstoneControlData = new RedstoneControlData();
+
+    public static final int FLUID_COST_AMOUNT = 1_000;
 
     public SimpleFluidMixerBE(BlockEntityType<?> type, BlockPos pos, BlockState b) {
         super(type, pos, b);
@@ -31,7 +34,7 @@ public class SimpleFluidMixerBE extends BaseMachineBE implements RedstoneControl
     }
 
     public SimpleFluidMixerBE(BlockPos pos, BlockState b) {
-        this(zBlockEntities.FLUID_MIXER.get(), pos, b);
+        this(zBlockEntities.SIMPLE_FLUID_MIXER.get(), pos, b);
     }
 
     @Override
@@ -41,26 +44,42 @@ public class SimpleFluidMixerBE extends BaseMachineBE implements RedstoneControl
         if (!isActiveRedstone())
             return;
 
-        var item = getMachineHandler().getResource(0);
+        if (canCraft())
+            executeRecipe();
 
-        if (canExtractMB())
-            for (RecipeHolder<FluidDropRecipe> r : level.getServer().getRecipeManager().recipeMap()
-                    .byType(JDTRegistration.FLUID_DROP_RECIPE_TYPE.get())) {
+    }
 
-                var recipe = r.value();
+    public ItemResource getItemCatalyst() {
+        return getMachineHandler().getResource(0);
+    }
 
-                if (recipe.matches(getFluidStack().getFluid().defaultFluidState().createLegacyBlock(),
-                        x.item(item.getItem()))) {
-                    if (recipe.getOutput().getBlock() instanceof LiquidBlock liquid) {
-                        setFluidStack(liquid.fluid, 1000);
-                        getMachineHandler().set(0, item,
-                                getMachineHandler().getAmountAsInt(0) - 1);
-                        break;
-                    }
-                }
+    public boolean canCraft() {
+        return getFluidTank().getAmountAsInt(0) >= FLUID_COST_AMOUNT
+                && getItemCatalyst() != null
+                && !getItemCatalyst().isEmpty();
+    }
 
-            }
+    public void executeRecipe() {
+        for (RecipeHolder<FluidDropRecipe> r : level.getServer().getRecipeManager().recipeMap()
+                .byType(JDTRegistration.FLUID_DROP_RECIPE_TYPE.get()))
+            if (r.value().getInput().getBlock() instanceof LiquidBlock && r.value().getOutput().getBlock() instanceof LiquidBlock l)
+                if (processRecipe(r.value(), l))
+                    break;
+    }
 
+    public boolean processRecipe(FluidDropRecipe recipe, LiquidBlock liquid) {
+        if (matches(recipe, getFluidTank().getResource(0))) {
+            setFluidStack(liquid.fluid, FLUID_COST_AMOUNT);
+            getMachineHandler().set(0, getItemCatalyst(),
+                    getMachineHandler().getAmountAsInt(0) - 1);
+            return true;
+        }
+        return false;
+    }
+
+    public boolean matches(FluidDropRecipe r, FluidResource f) {
+        return r.matches(f.getFluid().defaultFluidState().createLegacyBlock(),
+                x.item(getItemCatalyst().getItem()));
     }
 
     @Override

@@ -1,0 +1,11 @@
+{
+  "parent": "justdynathings:block/fluid_mixer/_template",
+  "textures": {
+    "side_clicker": "justdirethings:block/clickert1_side",
+    "side_collector": "justdirethings:block/fluidcollectort1_side",
+    "top": "justdynathings:block/fluid_mixer/simple/top",
+    "ring": "justdynathings:block/fluid_mixer/simple/ring_below",
+    "side_gen": "justdirethings:block/generatort1_side",
+    "bottom_gen": "justdirethings:block/generatort1_bottom"
+  }
+}

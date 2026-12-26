@@ -5,6 +5,7 @@ import com.devdyna.justdynathings.JustDynaThings;
 import com.devdyna.justdynathings.init.builder.adv_energy_transmitter.AdvEnergyTransmitterGUI;
 import com.devdyna.justdynathings.init.builder.black_hole.BlackHoleGUI;
 import com.devdyna.justdynathings.init.builder.ferricore_clock.FerricoreClockGUI;
+import com.devdyna.justdynathings.init.builder.fluid_mixer.advanced.AdvancedFluidMixerGUI;
 import com.devdyna.justdynathings.init.builder.fluid_mixer.simple.SimpleFluidMixerGUI;
 import com.devdyna.justdynathings.init.builder.repair_anvils.blazegold.BlazeGoldAnvilGUI;
 import com.devdyna.justdynathings.init.builder.repair_anvils.celestigem.CelestiGemAnvilGUI;
@@ -48,8 +49,8 @@ public class zContainers {
         public static final DeferredHolder<MenuType<?>, MenuType<FerricoreClockGUI>> FERRICORE_CLOCK = zCTNR
                         .register(Constants.Blocks.FerricoreClock,
                                         () -> IMenuTypeExtension.create(FerricoreClockGUI::new));
-     
-                                        public static final DeferredHolder<MenuType<?>, MenuType<AdvEnergyTransmitterGUI>> ADVANCED_ENERGY_TRANSMITTER = zCTNR
+
+        public static final DeferredHolder<MenuType<?>, MenuType<AdvEnergyTransmitterGUI>> ADVANCED_ENERGY_TRANSMITTER = zCTNR
                         .register(Constants.Blocks.AdvancedEnergyTransmitter,
                                         () -> IMenuTypeExtension.create(AdvEnergyTransmitterGUI::new));
 
@@ -94,8 +95,12 @@ public class zContainers {
                         .register(Constants.SolarPanel.t4,
                                         () -> IMenuTypeExtension.create(EclipseAlloySolarPanelGUI::new));
 
-        public static final DeferredHolder<MenuType<?>, MenuType<SimpleFluidMixerGUI>> FLUID_MIXER = zCTNR
-                        .register(Constants.Blocks.FluidMixer,
+        public static final DeferredHolder<MenuType<?>, MenuType<SimpleFluidMixerGUI>> SIMPLE_FLUID_MIXER = zCTNR
+                        .register(Constants.Blocks.FluidMixer.Simple,
                                         () -> IMenuTypeExtension.create(SimpleFluidMixerGUI::new));
+
+        public static final DeferredHolder<MenuType<?>, MenuType<AdvancedFluidMixerGUI>> ADVANCED_FLUID_MIXER = zCTNR
+                        .register(Constants.Blocks.FluidMixer.Advanced,
+                                        () -> IMenuTypeExtension.create(AdvancedFluidMixerGUI::new));
 
 }

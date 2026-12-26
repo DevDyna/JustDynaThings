@@ -81,7 +81,11 @@
       "required": false
     },
     {
-      "id": "justdynathings:fluid_mixer",
+      "id": "justdynathings:simple_fluid_mixer",
+      "required": false
+    },
+    {
+      "id": "justdynathings:advanced_fluid_mixer",
       "required": false
     }
   ]

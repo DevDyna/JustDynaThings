@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "justdirethings:blazegold_ingot",
+    "M": "justdynathings:simple_fluid_mixer",
+    "P": "justdirethings:refined_t3_fluid_bucket",
+    "R": "#c:dusts/glowstone",
+    "T": "justdirethings:time_crystal"
+  },
+  "pattern": [
+    "RTR",
+    "RMR",
+    "BPB"
+  ],
+  "result": {
+    "id": "justdynathings:advanced_fluid_mixer"
+  }
+}

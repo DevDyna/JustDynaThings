@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "justdynathings:advanced_fluid_mixer"
+  ],
+  "result": {
+    "id": "justdynathings:advanced_fluid_mixer"
+  }
+}

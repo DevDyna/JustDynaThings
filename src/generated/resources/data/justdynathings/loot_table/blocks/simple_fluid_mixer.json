@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "justdynathings:fluid_mixer"
+          "name": "justdynathings:simple_fluid_mixer"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "justdynathings:blocks/fluid_mixer"
+  "random_sequence": "justdynathings:blocks/simple_fluid_mixer"
 }

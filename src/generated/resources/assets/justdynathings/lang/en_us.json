@@ -1,5 +1,6 @@
 {
   "block.justdynathings.advanced_energy_transmitter": "Advanced Energy Transmitter",
+  "block.justdynathings.advanced_fluid_mixer": "Advanced Fluid Mixer",
   "block.justdynathings.advanced_ticker": "Advanced Ticker",
   "block.justdynathings.blackhole": "Blackhole",
   "block.justdynathings.blazegold_anvil": "Blazegold Anvil",
@@ -16,10 +17,10 @@
   "block.justdynathings.ferricore_anvil": "Ferricore Anvil",
   "block.justdynathings.ferricore_clock": "Ferricore Clock",
   "block.justdynathings.ferricore_solar_panel": "Ferricore Solar Panel",
-  "block.justdynathings.fluid_mixer": "Fluid Mixer",
   "block.justdynathings.instability": "Instability",
   "block.justdynathings.light_wand_block": "Light Wand Block",
   "block.justdynathings.phase_box": "Phase Box",
+  "block.justdynathings.simple_fluid_mixer": "Simple Fluid Mixer",
   "block.justdynathings.simple_ticker": "Simple Ticker",
   "block.justdynathings.stabilizer": "Stabilizer",
   "fluid_type.justdynathings.instability_type": "Instability",

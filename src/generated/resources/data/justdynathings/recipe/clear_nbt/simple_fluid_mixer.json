@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "justdynathings:fluid_mixer"
+    "justdynathings:simple_fluid_mixer"
   ],
   "result": {
-    "id": "justdynathings:fluid_mixer"
+    "id": "justdynathings:simple_fluid_mixer"
   }
 }

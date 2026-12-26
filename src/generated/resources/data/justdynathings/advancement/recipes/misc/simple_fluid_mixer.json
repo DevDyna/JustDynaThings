@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdynathings:fluid_mixer"
+        "recipe": "justdynathings:simple_fluid_mixer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "justdynathings:fluid_mixer"
+      "justdynathings:simple_fluid_mixer"
     ]
   }
 }
